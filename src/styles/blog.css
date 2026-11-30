@@ -308,3 +308,8 @@
 .cw-sources { margin: 3em 0 0; padding-top: 20px; border-top: 1px solid var(--cw-line); font-size: .9rem; color: var(--cw-muted); }
 .cw-sources ol { margin: 0; padding-left: 1.3em; }
 .cw-sources li { margin: .5em 0; }
+
+/* Large pull quote and underlined key phrase */
+.cw-article .cw-quote.cw-pull { margin: 2.4em 0; padding: 2px 0 2px 24px; border-left: 4px solid var(--cw-blue); }
+.cw-article .cw-quote.cw-pull p { font-size: clamp(1.5rem, 3.2vw, 2rem); line-height: 1.22; font-weight: 700; letter-spacing: -.02em; color: var(--cw-ink); margin: 0; }
+.cw-article .cw-ul { font-weight: 600; color: var(--cw-ink); text-decoration: underline; text-decoration-color: var(--cw-blue); text-decoration-thickness: 3px; text-underline-offset: 4px; }
