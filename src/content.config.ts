@@ -6,7 +6,7 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     excerpt: z.string(),
-    category: z.enum(['inside-track', 'product-updates', 'industry-insights', 'co-authored']),
+    category: z.enum(['inside-track', 'product-updates', 'industry-insights', 'co-authored', 'playbooks']),
     author: z.string(),
     authorTitle: z.string(),
     publishDate: z.coerce.date(),

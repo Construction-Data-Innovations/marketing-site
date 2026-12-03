@@ -1,12 +1,13 @@
 import { useState } from 'react';
 
-type Category = 'all' | 'inside-track' | 'product-updates' | 'industry-insights' | 'co-authored';
+type Category = 'all' | 'inside-track' | 'product-updates' | 'industry-insights' | 'co-authored' | 'playbooks';
 
 const CATEGORY_LABELS: Record<string, string> = {
   'inside-track': 'Inside Track',
   'product-updates': 'Product Updates',
   'industry-insights': 'Industry Insights',
   'co-authored': 'Co-Authored',
+  'playbooks': 'Playbooks',
 };
 
 const CATEGORY_STYLES: Record<string, string> = {
@@ -14,6 +15,7 @@ const CATEGORY_STYLES: Record<string, string> = {
   'product-updates': 'bg-purple-100 text-purple-700',
   'industry-insights': 'bg-green-100 text-green-700',
   'co-authored': 'bg-amber-100 text-amber-700',
+  'playbooks': 'bg-orange-100 text-orange-700',
 };
 
 const CATEGORY_GRADIENTS: Record<string, string> = {
@@ -21,6 +23,7 @@ const CATEGORY_GRADIENTS: Record<string, string> = {
   'product-updates': 'from-purple-100 to-purple-50',
   'industry-insights': 'from-green-100 to-green-50',
   'co-authored': 'from-amber-100 to-amber-50',
+  'playbooks': 'from-orange-100 to-orange-50',
 };
 
 export type BlogPost = {

@@ -21,6 +21,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   'product-updates': 'Product Updates',
   'industry-insights': 'Industry Insights',
   'co-authored': 'Co-Authored',
+  'playbooks': 'Playbooks',
 };
 
 function formatDate(date: Date) {
@@ -32,15 +33,12 @@ function formatDate(date: Date) {
   }).toUpperCase();
 }
 
-const { title, excerpt, category, author, authorTitle, publishDate, readTime, heroImage, sidebarText } = entry.data;
+const { title, excerpt, category, publishDate, readTime, heroImage, sidebarText } = entry.data;
 const sidebarCopy = sidebarText ?? 'Bid with a number you can defend, priced from your own cost history.';
 const categoryLabel = CATEGORY_LABELS[category] ?? category;
 
 const tocHeadings = headings.filter(h => h.depth === 2);
 
-function getInitials(name: string) {
-  return name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
-}
 ---
 <BaseLayout title={`${title} — ConstructWise Blog`} description={excerpt}>
   <div class="min-h-screen bg-white">
@@ -67,7 +65,7 @@ function getInitials(name: string) {
         <!-- Dek -->
         <p class="text-lg md:text-xl text-gray-500 leading-relaxed max-w-[52ch] mb-8">{excerpt}</p>
 
-        <!-- Meta (date + read time only — author appears in the bio card below) -->
+        <!-- Meta (date + read time) -->
         <div class="flex items-center gap-6 pb-2">
           <span class="font-mono text-xs text-gray-400 tracking-widest uppercase">{formatDate(publishDate)}</span>
           <span class="font-mono text-xs text-gray-400 tracking-widest uppercase">{readTime} min read</span>
@@ -92,7 +90,7 @@ function getInitials(name: string) {
       </div>
 
       <!-- Article body: editorial two-column layout -->
-      <div class="max-w-screen-xl mx-auto px-4 md:px-8 py-14">
+      <div class="max-w-screen-xl mx-auto px-4 md:px-8 pt-14 pb-20">
         <div class="cw-layout-editorial">
           <!-- Article -->
           <article class="cw-article">
@@ -136,36 +134,6 @@ function getInitials(name: string) {
         </div>
       </div>
 
-      <!-- Author bio -->
-      <div class="max-w-screen-xl mx-auto px-4 md:px-8 pb-20">
-        <div class="border-t border-gray-100 pt-12">
-          <div class="max-w-md bg-gray-50 rounded-2xl p-7 flex flex-col gap-4">
-            <div class="flex items-center gap-4">
-              <div class="w-14 h-14 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-base flex-shrink-0">
-                {getInitials(author)}
-              </div>
-              <div>
-                <div class="font-bold text-gray-900">{author}</div>
-                <div class="text-sm text-gray-500">{authorTitle}</div>
-              </div>
-            </div>
-            <p class="text-sm text-gray-600 leading-relaxed">
-              Third-generation California builder. Former head of Preconstruction and project manager.
-            </p>
-            <a
-              href="https://www.linkedin.com/company/constructwise"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 border border-blue-700 text-blue-700 text-xs font-bold tracking-widest uppercase px-4 py-2.5 rounded-lg hover:bg-blue-50 transition-colors w-fit"
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="#0a66c2">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-              </svg>
-              Connect on LinkedIn
-            </a>
-          </div>
-        </div>
-      </div>
     </main>
 
     <LandingFooter />
