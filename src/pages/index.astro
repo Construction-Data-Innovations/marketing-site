@@ -1,706 +1,164 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import LandingNav from '../components/landing/LandingNav.astro';
-import LandingFooter from '../components/landing/LandingFooter.astro';
-import PromoBanner from '../components/landing/PromoBanner.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LandingNav from "../components/landing/LandingNav.astro";
+import LandingFooter from "../components/landing/LandingFooter.astro";
+import PromoBanner from "../components/landing/PromoBanner.astro";
+import "../styles/home.css";
 ---
-<BaseLayout>
-  <div class="min-h-screen bg-gradient-to-b from-slate-50 to-white promo-offset">
+<BaseLayout
+  title="ConstructWise | Price the built world with confidence"
+  description="ConstructWise is where general contractors and specialty trades build bids they trust: analyzed drawings, clarified scope and double-checked math, with every call left to your estimators."
+>
+  <Fragment slot="head">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="/home/estimating-team-1200.webp" imagesrcset="/home/estimating-team-1200.webp 1200w, /home/estimating-team-2200.webp 2200w" imagesizes="(max-width: 1240px) 100vw, 1200px" />
+  </Fragment>
+  <div class="promo-offset bg-white">
     <LandingNav>
       <PromoBanner slot="promo" />
     </LandingNav>
 
-    <section class="pt-12 md:pt-16 pb-16 px-4">
-      <div class="container mx-auto max-w-7xl">
-
-        <!-- Two-column hero: text + interactive graphic (5-col grid gives graphic ~60%) -->
-        <div class="grid lg:grid-cols-5 gap-10 lg:gap-14 items-center mb-14 md:mb-16">
-
-          <!-- Left: text content -->
-          <div class="text-center lg:text-left lg:col-span-2">
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-7 leading-[1.05]">
-              Intelligent Bid Estimation &amp; Schedule Planning{" "}
-              <span class="text-blue-600">for the Construction Industry</span>
-            </h1>
-            <p class="text-lg md:text-xl text-gray-700 mb-9 leading-relaxed font-medium">
-              ConstructWise is the shared brain of your construction business &mdash; recording every bid, schedule, and hard-won decision so every estimator, project manager, and executive operates with the collective instinct of the people they work with.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <a
-                href="/pricing"
-                class="inline-flex items-center justify-center rounded-md text-lg px-8 py-3 h-12 bg-blue-600 text-white hover:bg-blue-700 transition-colors duration-300 font-semibold shadow-sm"
-              >
-                Get started &rarr;
-              </a>
-              <a
-                href="/solutions"
-                class="inline-flex items-center justify-center rounded-md text-lg px-8 py-3 h-12 bg-white border border-blue-600 text-blue-600 hover:bg-blue-50 transition-colors duration-300 font-semibold"
-              >
-                See what's included
-              </a>
-            </div>
-          </div>
-
-          <!-- Right: interactive hero graphic — 3-card layout adapted from Claude Design mockup -->
-          <div class="relative hero-graphic-wrap lg:col-span-3">
-            <!-- ambient glow behind -->
-            <div class="absolute -inset-4 bg-gradient-to-br from-blue-100 via-indigo-50 to-transparent rounded-3xl blur-2xl opacity-70 pointer-events-none"></div>
-
-            <div class="hero-graphic-inner" style="position: relative; width: 100%; max-width: 940px; aspect-ratio: 940 / 530; margin-left: auto;">
-
-              <!-- CONNECTOR FLOW: SVG paths + animated dots between the cards -->
-              <svg viewBox="0 0 940 530" preserveAspectRatio="xMidYMid meet" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3;" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <path id="cwFlowA" d="M498,180 C525,155 545,128 564,120" fill="none"></path>
-                  <path id="cwFlowB" d="M564,262 C540,290 540,340 564,368" fill="none"></path>
-                </defs>
-                <use href="#cwFlowA" fill="none" stroke="#cdcff5" stroke-width="1" stroke-dasharray="1.5 4"></use>
-                <use href="#cwFlowB" fill="none" stroke="#cdcff5" stroke-width="1" stroke-dasharray="1.5 4"></use>
-                <circle r="3.6" fill="#7c7ff0">
-                  <animateMotion dur="2.4s" repeatCount="indefinite" begin="0s"><mpath href="#cwFlowA"></mpath></animateMotion>
-                  <animate attributeName="opacity" dur="2.4s" repeatCount="indefinite" begin="0s" values="0;1;1;0" keyTimes="0;0.15;0.8;1"></animate>
-                </circle>
-                <circle r="3.6" fill="#7c7ff0">
-                  <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s"><mpath href="#cwFlowA"></mpath></animateMotion>
-                  <animate attributeName="opacity" dur="2.4s" repeatCount="indefinite" begin="0.8s" values="0;1;1;0" keyTimes="0;0.15;0.8;1"></animate>
-                </circle>
-                <circle r="3.6" fill="#7c7ff0">
-                  <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.6s"><mpath href="#cwFlowA"></mpath></animateMotion>
-                  <animate attributeName="opacity" dur="2.4s" repeatCount="indefinite" begin="1.6s" values="0;1;1;0" keyTimes="0;0.15;0.8;1"></animate>
-                </circle>
-                <circle r="3.6" fill="#8b8ff0">
-                  <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.2s"><mpath href="#cwFlowB"></mpath></animateMotion>
-                  <animate attributeName="opacity" dur="2.6s" repeatCount="indefinite" begin="1.2s" values="0;1;1;0" keyTimes="0;0.15;0.8;1"></animate>
-                </circle>
-                <circle r="3.6" fill="#8b8ff0">
-                  <animateMotion dur="2.6s" repeatCount="indefinite" begin="2s"><mpath href="#cwFlowB"></mpath></animateMotion>
-                  <animate attributeName="opacity" dur="2.6s" repeatCount="indefinite" begin="2s" values="0;1;1;0" keyTimes="0;0.15;0.8;1"></animate>
-                </circle>
-                <circle r="3.6" fill="#8b8ff0">
-                  <animateMotion dur="2.6s" repeatCount="indefinite" begin="2.8s"><mpath href="#cwFlowB"></mpath></animateMotion>
-                  <animate attributeName="opacity" dur="2.6s" repeatCount="indefinite" begin="2.8s" values="0;1;1;0" keyTimes="0;0.15;0.8;1"></animate>
-                </circle>
-              </svg>
-
-              <!-- ================================================================== -->
-              <!-- CARD 1 (BIG, LEFT): STRUCTURAL PLAN                                -->
-              <!-- 560×530 in mockup ⇒ 59.57% wide, 100% tall of the 940×530 container -->
-              <!-- ================================================================== -->
-              <div style="position: absolute; left: 0; top: 0; width: 53%; height: 100%; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 22px; box-shadow: 0 14px 48px rgba(15,27,45,0.09); padding: 4.5%; box-sizing: border-box; display: flex; flex-direction: column;">
-                <div style="font-size: 1.28cqw; font-weight: 700; letter-spacing: 1.4px; color: #64748b;">STRUCTURAL PLAN</div>
-                <div style="flex: 1; display: flex; align-items: center; min-height: 0; margin-top: 6px;">
-                  <svg viewBox="0 0 400 300" width="100%" style="display: block;" font-family="Inter, sans-serif" xmlns="http://www.w3.org/2000/svg">
-                    <!-- sheet border -->
-                    <rect x="4" y="4" width="392" height="292" rx="3" fill="none" stroke="#c3cfdd" stroke-width="1"></rect>
-
-                    <!-- ===== SITE ===== -->
-                    <rect x="12" y="14" width="320" height="270" fill="none" stroke="#a8c2ea" stroke-width="1.3" stroke-dasharray="6 4"></rect>
-                    <!-- employee parking (rear, top-left) -->
-                    <text x="20" y="24" font-size="7" letter-spacing=".5" fill="#7f97c4" font-weight="600">EMPLOYEE PARKING</text>
-                    <g stroke="#a8c2ea" stroke-width="1">
-                      <line x1="20" y1="48" x2="120" y2="48"></line>
-                      <line x1="26" y1="30" x2="26" y2="48"></line><line x1="37" y1="30" x2="37" y2="48"></line><line x1="48" y1="30" x2="48" y2="48"></line><line x1="59" y1="30" x2="59" y2="48"></line><line x1="70" y1="30" x2="70" y2="48"></line><line x1="81" y1="30" x2="81" y2="48"></line><line x1="92" y1="30" x2="92" y2="48"></line><line x1="103" y1="30" x2="103" y2="48"></line><line x1="114" y1="30" x2="114" y2="48"></line>
-                      <line x1="26" y1="48" x2="26" y2="66"></line><line x1="37" y1="48" x2="37" y2="66"></line><line x1="48" y1="48" x2="48" y2="66"></line><line x1="59" y1="48" x2="59" y2="66"></line><line x1="70" y1="48" x2="70" y2="66"></line><line x1="81" y1="48" x2="81" y2="66"></line><line x1="92" y1="48" x2="92" y2="66"></line><line x1="103" y1="48" x2="103" y2="66"></line><line x1="114" y1="48" x2="114" y2="66"></line>
-                    </g>
-                    <!-- detention pond -->
-                    <ellipse cx="200" cy="40" rx="42" ry="12" fill="none" stroke="#a8c2ea" stroke-width="1.2" stroke-dasharray="4 3"></ellipse>
-                    <text x="200" y="42" font-size="6" fill="#7f97c4" text-anchor="middle" font-weight="600">DETENTION POND</text>
-                    <!-- north arrow -->
-                    <g transform="translate(318,32)">
-                      <circle r="9" fill="none" stroke="#a8c2ea" stroke-width="1.2"></circle>
-                      <path d="M0,-6 L3.5,4 L0,1 L-3.5,4 Z" fill="#7f97c4"></path>
-                      <text x="0" y="9" font-size="6" fill="#7f97c4" text-anchor="middle" font-weight="700">N</text>
-                    </g>
-                    <!-- truck court (right side, serves loading docks) -->
-                    <rect x="294" y="84" width="36" height="146" fill="none" stroke="#a8c2ea" stroke-width="1" stroke-dasharray="4 3"></rect>
-                    <g stroke="#a8c2ea" stroke-width="1">
-                      <line x1="294" y1="106" x2="330" y2="106"></line><line x1="294" y1="128" x2="330" y2="128"></line><line x1="294" y1="150" x2="330" y2="150"></line><line x1="294" y1="172" x2="330" y2="172"></line><line x1="294" y1="194" x2="330" y2="194"></line>
-                    </g>
-                    <text x="312" y="157" font-size="6.5" letter-spacing=".5" fill="#7f97c4" text-anchor="middle" font-weight="600" transform="rotate(-90 312 157)">TRUCK COURT</text>
-                    <path d="M312,228 L312,212 M308,216 L312,212 L316,216" stroke="#7f97c4" stroke-width="1" fill="none"></path>
-                    <!-- front walkway to lobby entrance -->
-                    <g stroke="#a8c2ea" stroke-width="1">
-                      <line x1="58" y1="236" x2="58" y2="272"></line>
-                      <line x1="82" y1="236" x2="82" y2="272"></line>
-                      <line x1="58" y1="250" x2="82" y2="250"></line><line x1="58" y1="262" x2="82" y2="262"></line>
-                    </g>
-                    <!-- front landscaping -->
-                    <g stroke="#7fa886" stroke-width="1" fill="none">
-                      <circle cx="104" cy="260" r="6"></circle><circle cx="104" cy="260" r="2.4"></circle>
-                      <circle cx="126" cy="268" r="5"></circle><circle cx="126" cy="268" r="2"></circle>
-                      <circle cx="116" cy="250" r="3"></circle>
-                    </g>
-
-                    <!-- ===== STRUCTURAL GRID ===== -->
-                    <g stroke="#cdd9ee" stroke-width="1" stroke-dasharray="2 3">
-                      <line x1="66" y1="62" x2="66" y2="236"></line><line x1="116" y1="62" x2="116" y2="236"></line><line x1="166" y1="62" x2="166" y2="236"></line><line x1="216" y1="62" x2="216" y2="236"></line><line x1="266" y1="62" x2="266" y2="236"></line>
-                      <line x1="30" y1="104" x2="288" y2="104"></line><line x1="30" y1="154" x2="288" y2="154"></line><line x1="30" y1="204" x2="288" y2="204"></line>
-                    </g>
-                    <g fill="none" stroke="#8ba0c7" stroke-width="1">
-                      <circle cx="66" cy="56" r="6"></circle><circle cx="116" cy="56" r="6"></circle><circle cx="166" cy="56" r="6"></circle><circle cx="216" cy="56" r="6"></circle><circle cx="266" cy="56" r="6"></circle>
-                      <circle cx="24" cy="104" r="6"></circle><circle cx="24" cy="154" r="6"></circle><circle cx="24" cy="204" r="6"></circle>
-                    </g>
-                    <g fill="#5f7395" font-size="6.5" font-weight="700" text-anchor="middle" font-family="'IBM Plex Mono', monospace">
-                      <text x="66" y="58.5">A</text><text x="116" y="58.5">B</text><text x="166" y="58.5">C</text><text x="216" y="58.5">D</text><text x="266" y="58.5">E</text>
-                      <text x="24" y="106.5">1</text><text x="24" y="156.5">2</text><text x="24" y="206.5">3</text>
-                    </g>
-
-                    <!-- ===== BUILDING SHELL ===== -->
-                    <g stroke="#1e2b49" fill="none">
-                      <rect x="40" y="70" width="248" height="166" stroke-width="2.4"></rect>
-                      <line x1="116" y1="70" x2="116" y2="236" stroke-width="1.8"></line>
-                      <line x1="40" y1="126" x2="116" y2="126" stroke-width="1.4"></line>
-                      <line x1="40" y1="190" x2="116" y2="190" stroke-width="1.4"></line>
-                    </g>
-
-                    <!-- ===== STEEL FRAMING (girders between columns) ===== -->
-                    <g stroke="#c3ccd9" stroke-width="1.2">
-                      <line x1="116" y1="104" x2="266" y2="104"></line><line x1="116" y1="154" x2="266" y2="154"></line><line x1="116" y1="204" x2="266" y2="204"></line>
-                      <line x1="116" y1="104" x2="116" y2="204"></line><line x1="166" y1="104" x2="166" y2="204"></line><line x1="216" y1="104" x2="216" y2="204"></line><line x1="266" y1="104" x2="266" y2="204"></line>
-                    </g>
-                    <!-- open-web joists (one representative bay) -->
-                    <g stroke="#9fb0cb" stroke-width="0.6">
-                      <line x1="223" y1="156" x2="223" y2="202"></line><line x1="230" y1="156" x2="230" y2="202"></line><line x1="237" y1="156" x2="237" y2="202"></line><line x1="244" y1="156" x2="244" y2="202"></line><line x1="251" y1="156" x2="251" y2="202"></line><line x1="258" y1="156" x2="258" y2="202"></line>
-                    </g>
-                    <!-- columns + spread footings at grid intersections -->
-                    <g fill="none" stroke="#b3c1d6" stroke-width="0.8">
-                      <rect x="112" y="100" width="8" height="8"></rect><rect x="162" y="100" width="8" height="8"></rect><rect x="212" y="100" width="8" height="8"></rect><rect x="262" y="100" width="8" height="8"></rect>
-                      <rect x="112" y="150" width="8" height="8"></rect><rect x="162" y="150" width="8" height="8"></rect><rect x="212" y="150" width="8" height="8"></rect><rect x="262" y="150" width="8" height="8"></rect>
-                      <rect x="112" y="200" width="8" height="8"></rect><rect x="162" y="200" width="8" height="8"></rect><rect x="212" y="200" width="8" height="8"></rect><rect x="262" y="200" width="8" height="8"></rect>
-                    </g>
-                    <g fill="#1e2b49">
-                      <rect x="113.8" y="101.8" width="4.4" height="4.4"></rect><rect x="163.8" y="101.8" width="4.4" height="4.4"></rect><rect x="213.8" y="101.8" width="4.4" height="4.4"></rect><rect x="263.8" y="101.8" width="4.4" height="4.4"></rect>
-                      <rect x="113.8" y="151.8" width="4.4" height="4.4"></rect><rect x="163.8" y="151.8" width="4.4" height="4.4"></rect><rect x="213.8" y="151.8" width="4.4" height="4.4"></rect><rect x="263.8" y="151.8" width="4.4" height="4.4"></rect>
-                      <rect x="113.8" y="201.8" width="4.4" height="4.4"></rect><rect x="163.8" y="201.8" width="4.4" height="4.4"></rect><rect x="213.8" y="201.8" width="4.4" height="4.4"></rect><rect x="263.8" y="201.8" width="4.4" height="4.4"></rect>
-                    </g>
-
-                    <!-- office core: stair + landing + up arrow -->
-                    <g stroke="#1e2b49" stroke-width="1">
-                      <line x1="46" y1="94" x2="72" y2="94"></line><line x1="46" y1="100" x2="72" y2="100"></line><line x1="46" y1="106" x2="72" y2="106"></line><line x1="46" y1="112" x2="72" y2="112"></line><line x1="46" y1="118" x2="72" y2="118"></line>
-                      <line x1="59" y1="120" x2="59" y2="90"></line>
-                    </g>
-                    <path d="M59,88 L55,96 M59,88 L63,96" stroke="#1e2b49" stroke-width="1" fill="none"></path>
-                    <!-- mezzanine deck -->
-                    <rect x="80" y="80" width="30" height="38" fill="none" stroke="#6f7fa5" stroke-width="1" stroke-dasharray="3 3"></rect>
-
-                    <!-- doors: openings -->
-                    <g fill="#fff">
-                      <rect x="58" y="234.4" width="24" height="3.4"></rect>
-                      <rect x="114.6" y="150" width="3" height="20"></rect>
-                    </g>
-                    <!-- doors: jambs + leaf + swing arc -->
-                    <g stroke="#1e2b49" fill="none">
-                      <line x1="58" y1="232" x2="58" y2="240" stroke-width="1.8"></line>
-                      <line x1="82" y1="232" x2="82" y2="240" stroke-width="1.8"></line>
-                      <line x1="58" y1="236" x2="58" y2="212" stroke-width="1.4"></line>
-                      <path d="M58,212 A24,24 0 0,1 82,236" stroke-width="1"></path>
-                      <line x1="112" y1="150" x2="120" y2="150" stroke-width="1.8"></line>
-                      <line x1="112" y1="170" x2="120" y2="170" stroke-width="1.8"></line>
-                      <line x1="116" y1="170" x2="136" y2="170" stroke-width="1.4"></line>
-                      <path d="M136,170 A20,20 0 0,0 116,150" stroke-width="1"></path>
-                    </g>
-                    <!-- loading dock doors (east wall, serves truck court) -->
-                    <g stroke="#c96636" stroke-width="2.4">
-                      <line x1="288" y1="96" x2="288" y2="114"></line><line x1="288" y1="120" x2="288" y2="138"></line><line x1="288" y1="144" x2="288" y2="162"></line><line x1="288" y1="168" x2="288" y2="186"></line><line x1="288" y1="192" x2="288" y2="210"></line>
-                    </g>
-
-                    <!-- room labels -->
-                    <g fill="#8b91a7" font-size="7" letter-spacing=".5" font-weight="600" text-anchor="middle">
-                      <text x="52" y="108" transform="rotate(-90 52 108)">STAIR</text>
-                      <text x="95" y="101">MEZZ</text>
-                      <text x="78" y="161">OFFICE &middot; 2-STORY</text>
-                      <text x="78" y="216">LOBBY</text>
-                      <text x="191" y="176">INTERIOR FLOOR SLAB</text>
-                      <text x="278" y="150" fill="#a8623c" transform="rotate(-90 278 150)">LOADING DOCK</text>
-                    </g>
-                    <text x="191" y="186" font-size="6.5" fill="#aab2bf" text-anchor="middle" font-family="'IBM Plex Mono', monospace">CLEAR HT 36'-0"</text>
-
-                    <!-- ===== TITLE BLOCK (right margin, horizontal, slim) ===== -->
-                    <rect x="336" y="8" width="58" height="284" fill="#fff" stroke="#8ba0c7" stroke-width="1"></rect>
-                    <g stroke="#8ba0c7" stroke-width="0.8">
-                      <line x1="336" y1="52" x2="394" y2="52"></line>
-                      <line x1="336" y1="112" x2="394" y2="112"></line>
-                      <line x1="336" y1="158" x2="394" y2="158"></line>
-                      <line x1="336" y1="198" x2="394" y2="198"></line>
-                      <line x1="336" y1="238" x2="394" y2="238"></line>
-                    </g>
-                    <!-- firm -->
-                    <text x="340" y="24" font-size="5.6" font-weight="800" fill="#0f1b2d">ConstructWise</text>
-                    <text x="340" y="33" font-size="3.8" letter-spacing=".3" fill="#8b91a7" font-weight="600">GENERAL CONTRACTOR &middot; CM</text>
-                    <text x="340" y="41" font-size="3.8" letter-spacing=".3" fill="#8b91a7">LIC. #CR-0 448210</text>
-                    <!-- project -->
-                    <text x="340" y="63" font-size="3.9" letter-spacing=".4" fill="#aab2bf" font-weight="700">PROJECT</text>
-                    <text x="340" y="74" font-size="5.4" font-weight="800" fill="#0f1b2d">COMMERCIAL</text>
-                    <text x="340" y="83" font-size="5.4" font-weight="800" fill="#0f1b2d">DISTRIBUTION</text>
-                    <text x="340" y="92" font-size="5.4" font-weight="800" fill="#0f1b2d">CENTER</text>
-                    <text x="340" y="103" font-size="4" fill="#8b91a7">PHOENIX, AZ 85043</text>
-                    <!-- sheet title -->
-                    <text x="340" y="124" font-size="3.9" letter-spacing=".4" fill="#aab2bf" font-weight="700">SHEET TITLE</text>
-                    <text x="340" y="135" font-size="5.4" font-weight="800" fill="#1e40af">STRUCTURAL</text>
-                    <text x="340" y="145" font-size="5.4" font-weight="800" fill="#1e40af">PLAN</text>
-                    <!-- admin -->
-                    <g font-family="'IBM Plex Mono', monospace" fill="#526581">
-                      <text x="340" y="170" font-size="4.2">DRAWN  JRM</text>
-                      <text x="340" y="180" font-size="4.2">CHK'D  SR</text>
-                      <text x="340" y="190" font-size="4.2">DATE   07 &middot; 2026</text>
-                    </g>
-                    <!-- scale -->
-                    <text x="340" y="211" font-size="3.9" letter-spacing=".4" fill="#aab2bf" font-weight="700">SCALE</text>
-                    <text x="340" y="226" font-size="6.4" font-weight="700" fill="#0f1b2d" font-family="'IBM Plex Mono', monospace">1" = 40'-0"</text>
-                    <!-- sheet number -->
-                    <text x="340" y="252" font-size="3.9" letter-spacing=".4" fill="#aab2bf" font-weight="700">SHEET</text>
-                    <text x="390" y="277" font-size="13" font-weight="800" fill="#1e40af" text-anchor="end" font-family="'IBM Plex Mono', monospace">S-101</text>
-                  </svg>
-                </div>
-              </div>
-
-              <!-- ================================================================== -->
-              <!-- CARD 2 (SMALL, TOP-RIGHT): PROJECT TOTAL                           -->
-              <!-- 360×~245 in mockup ⇒ 38.30% wide, height auto                      -->
-              <!-- ================================================================== -->
-              <div style="position: absolute; right: 0; top: 0; width: 40%; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 22px; box-shadow: 0 8px 32px rgba(15,27,45,0.05); padding: 3.78% 4.15%; box-sizing: border-box; z-index: 2;">
-                <div style="font-size: 1.17cqw; font-weight: 700; letter-spacing: 1.2px; color: #64748b;">PROJECT TOTAL</div>
-                <div style="font-size: 3.40cqw; font-weight: 800; letter-spacing: -1.5px; color: #0f1b2d; margin-top: 0.6%;">$42,680,000</div>
-                <div style="font-size: 1.49cqw; color: #94a3b8; margin-top: 0.2%;">Hard cost &middot; GMP &middot; GRs &amp; GCs</div>
-                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 1.7%;">
-                  <span style="font-size: 1.17cqw; font-weight: 700; letter-spacing: 1px; color: #64748b;">BUDGET CONFIDENCE</span>
-                  <span style="font-size: 1.49cqw; font-weight: 700; color: #22c55e;">92%</span>
-                </div>
-                <div style="height: 0.85cqw; border-radius: 4px; background: #e2e8f0; margin-top: 0.85%; overflow: hidden;">
-                  <div style="width: 92%; height: 100%; background: #22c55e; border-radius: 4px;"></div>
-                </div>
-                <div style="font-size: 1.17cqw; font-weight: 700; letter-spacing: 1px; color: #64748b; margin-top: 1.5%;">TOP 3 TRADES</div>
-                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.96cqw; margin-top: 0.85%;">
-                  <div style="background: #eff6ff; border-radius: 11px; padding: 0.85cqw 0.74cqw;">
-                    <div style="font-size: 0.96cqw; font-weight: 700; letter-spacing: 0.6px; color: #1e40af;">SITEWORK</div>
-                    <div style="font-size: 1.70cqw; font-weight: 800; color: #0f1b2d; margin-top: 3px;">$4.2M</div>
-                  </div>
-                  <div style="background: #eff6ff; border-radius: 11px; padding: 0.85cqw 0.74cqw;">
-                    <div style="font-size: 0.96cqw; font-weight: 700; letter-spacing: 0.6px; color: #1e40af;">STRUCTURE</div>
-                    <div style="font-size: 1.70cqw; font-weight: 800; color: #0f1b2d; margin-top: 3px;">$12.7M</div>
-                  </div>
-                  <div style="background: #eff6ff; border-radius: 11px; padding: 0.85cqw 0.74cqw;">
-                    <div style="font-size: 0.96cqw; font-weight: 700; letter-spacing: 0.6px; color: #1e40af;">MEP</div>
-                    <div style="font-size: 1.70cqw; font-weight: 800; color: #0f1b2d; margin-top: 3px;">$9.8M</div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- ================================================================== -->
-              <!-- AI INSIGHT BADGE (floating over top-right corner of Total card)    -->
-              <!-- ================================================================== -->
-              <div style="position: absolute; right: 1.49%; top: -2.64%; width: 7.02%; aspect-ratio: 1; border-radius: 50%; background: rgba(124, 127, 240, 0.18); display: flex; align-items: center; justify-content: center; z-index: 4;">
-                <div style="width: 76%; height: 76%; border-radius: 50%; background: linear-gradient(135deg, #5b60e6, #8b8ff0); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ffffff;">
-                  <span style="font-size: 1.17cqw; font-weight: 800; line-height: 1;">AI</span>
-                  <span style="font-size: 0.64cqw; font-weight: 700; letter-spacing: 0.5px;">INSIGHT</span>
-                </div>
-              </div>
-
-              <!-- ================================================================== -->
-              <!-- CARD 3 (MEDIUM, BOTTOM-RIGHT): CPM SCHEDULE                        -->
-              <!-- 360×~260 in mockup, top:271 ⇒ 38.30% wide, top:51.13%              -->
-              <!-- ================================================================== -->
-              <div style="position: absolute; right: 0; top: 51.13%; width: 40%; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 22px; box-shadow: 0 8px 32px rgba(15,27,45,0.05); padding: 3.40% 3.78%; box-sizing: border-box; z-index: 2;">
-                <div style="display: flex; align-items: center; justify-content: space-between;">
-                  <span style="font-size: 1.06cqw; font-weight: 700; letter-spacing: 0.6px; color: #64748b; white-space: nowrap;">CPM &middot; CRITICAL PATH</span>
-                  <span style="display: flex; align-items: center; gap: 5px; font-size: 1.06cqw; font-weight: 700; color: #22c55e; flex: none;"><span style="width: 0.74cqw; height: 0.74cqw; border-radius: 50%; background: #22c55e;"></span>LIVE</span>
-                </div>
-                <div style="display: flex; align-items: center; gap: 12px; margin-top: 0.74%;">
-                  <span style="display: flex; align-items: center; gap: 5px; font-size: 1.06cqw; font-weight: 600; color: #526581;"><span style="width: 1.06cqw; height: 1.06cqw; border-radius: 3px; background: #ef4444;"></span>Critical</span>
-                  <span style="display: flex; align-items: center; gap: 5px; font-size: 1.06cqw; font-weight: 600; color: #526581;"><span style="width: 1.06cqw; height: 1.06cqw; border-radius: 3px; background: #3b82f6;"></span>Float</span>
-                  <div style="display: flex; margin-left: auto;">
-                    <span style="width: 1.91cqw; height: 1.91cqw; border-radius: 50%; background: #1e40af; color: #ffffff; font-size: 0.80cqw; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #ffffff;">JM</span>
-                    <span style="width: 1.91cqw; height: 1.91cqw; border-radius: 50%; background: #8b5cf6; color: #ffffff; font-size: 0.80cqw; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #ffffff; margin-left: -6px;">SR</span>
-                    <span style="width: 1.91cqw; height: 1.91cqw; border-radius: 50%; background: #d97706; color: #ffffff; font-size: 0.80cqw; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #ffffff; margin-left: -6px;">TK</span>
-                    <span style="width: 1.91cqw; height: 1.91cqw; border-radius: 50%; background: #e2e8f0; color: #526581; font-size: 0.80cqw; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #ffffff; margin-left: -6px;">+9</span>
-                  </div>
-                </div>
-                <div style="display: grid; grid-template-columns: repeat(8, 1fr); margin-top: 0.96%; font-size: 0.90cqw; font-weight: 600; letter-spacing: 0.4px; color: #64748b;">
-                  <span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span>
-                </div>
-                <div style="position: relative; margin-top: 0.64%; height: 10.42cqw;">
-                  <div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: grid; grid-template-columns: repeat(8, 1fr);">
-                    <span style="border-left: 1px solid #e2e8f0;"></span><span style="border-left: 1px solid #e2e8f0;"></span><span style="border-left: 1px solid #e2e8f0;"></span><span style="border-left: 1px solid #e2e8f0;"></span><span style="border-left: 1px solid #e2e8f0;"></span><span style="border-left: 1px solid #e2e8f0;"></span><span style="border-left: 1px solid #e2e8f0;"></span><span style="border-left: 1px solid #e2e8f0;"></span>
-                  </div>
-                  <div style="position: absolute; top: 2px; left: 0%; width: 17%; height: 1.70cqw; background: #ef4444; border-radius: 6px; display: flex; align-items: center; padding: 0 8px; color: #ffffff; font-size: 0.96cqw; font-weight: 600; white-space: nowrap; overflow: hidden;">Sitework<span style="position: absolute; right: -5px; top: 3px; width: 1.06cqw; height: 1.06cqw; border-radius: 50%; background: #3b82f6; border: 2px solid #ffffff;"></span></div>
-                  <div style="position: absolute; top: 2.23cqw; left: 11%; width: 22%; height: 1.70cqw; background: #ef4444; border-radius: 6px; display: flex; align-items: center; padding: 0 8px; color: #ffffff; font-size: 0.96cqw; font-weight: 600; white-space: nowrap; overflow: hidden;">Foundations<span style="position: absolute; right: -5px; top: 3px; width: 1.06cqw; height: 1.06cqw; border-radius: 50%; background: #ef4444; border: 2px solid #ffffff;"></span></div>
-                  <div style="position: absolute; top: 4.26cqw; left: 26%; width: 30%; height: 1.70cqw; background: #ef4444; border-radius: 6px; display: flex; align-items: center; padding: 0 8px; color: #ffffff; font-size: 0.96cqw; font-weight: 600; white-space: nowrap; overflow: hidden;">Steel Erection<span style="position: absolute; right: -5px; top: 3px; width: 1.06cqw; height: 1.06cqw; border-radius: 50%; background: #d97706; border: 2px solid #ffffff;"></span></div>
-                  <div style="position: absolute; top: 6.28cqw; left: 48%; width: 28%; height: 1.70cqw; background: #3b82f6; border-radius: 6px; display: flex; align-items: center; padding: 0 8px; color: #ffffff; font-size: 0.96cqw; font-weight: 600; white-space: nowrap; overflow: hidden;">Tilt-Up &amp; Envelope<span style="position: absolute; right: -5px; top: 3px; width: 1.06cqw; height: 1.06cqw; border-radius: 50%; background: #ffffff; border: 2px solid #3b82f6;"></span></div>
-                  <div style="position: absolute; top: 8.30cqw; left: 64%; width: 30%; height: 1.70cqw; background: #5b8def; border-radius: 6px; display: flex; align-items: center; padding: 0 8px; color: #ffffff; font-size: 0.96cqw; font-weight: 600; white-space: nowrap; overflow: hidden;">MEP &amp; Fit-Out<span style="position: absolute; right: -5px; top: 3px; width: 1.06cqw; height: 1.06cqw; border-radius: 50%; background: #8b5cf6; border: 2px solid #ffffff;"></span></div>
-                </div>
-                <div style="display: flex; align-items: center; gap: 9px; border-top: 1px solid #e2e8f0; margin-top: 0.96%; padding-top: 0.96%;">
-                  <div style="width: 2.77cqw; height: 2.77cqw; border-radius: 8px; background: #eff6ff; display: flex; align-items: center; justify-content: center; flex: none;">
-                    <svg width="60%" height="60%" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"></path><path d="m7 8 5-5 5 5"></path><path d="m7 16 5 5 5-5"></path></svg>
-                  </div>
-                  <div style="font-size: 1.06cqw; color: #94a3b8; line-height: 1.3;"><b style="color: #0f1b2d; letter-spacing: 0.4px;">COLLABORATIVE SCHEDULING</b> &middot; AI learning from <b style="color: #1e40af;">312 similar projects</b></div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-
-        </div>
-
-        <!-- KPIs banner -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-12">
-          <div class="text-center">
-            <div class="text-5xl font-bold text-blue-600 mb-3">5x</div>
-            <div class="text-gray-600 leading-relaxed">Faster bids. More hours back for the work only builders can do.</div>
-          </div>
-          <div class="text-center">
-            <div class="text-5xl font-bold text-blue-600 mb-3">15%</div>
-            <div class="text-gray-600 leading-relaxed">Higher win rates when teams bid with dynamic data, not a stale price book.</div>
-          </div>
-          <div class="text-center">
-            <div class="text-5xl font-bold text-blue-600 mb-3">20%</div>
-            <div class="text-gray-600 leading-relaxed">Fewer costly errors when context moves seamlessly across Preconstruction and Construction phases.</div>
-          </div>
-        </div>
-
-        <p class="text-xl md:text-2xl text-gray-700 font-medium max-w-3xl mx-auto leading-snug text-center">
-          Drag-and-drop your files to provide context, then build your pricing and schedules with AI-powered tools inside a user-friendly platform built by contractors.
-        </p>
-
-      </div>
-    </section>
-
-    <style>
-      .hero-graphic-inner {
-        container-type: inline-size;
-      }
-      .hero-graphic-inner svg text {
-        font-family: 'Inter', system-ui, sans-serif;
-      }
-    </style>
-
-    <section class="py-20 px-4 bg-gray-100">
-      <div class="flex flex-col sm:flex-row gap-4 justify-center m-12 text-3xl md:text-4xl font-semibold">Complete Construction Intelligence Platform</div>
-      <p class="text-2xl text-center text-gray-600 mb-8 max-w-3xl mx-auto">From initial planning to project completion, ConstructWise provides differentiated AI-powered solutions for your numeric bid &amp; schedule data</p>
-      <div class="container mx-auto px-4">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-            <!-- Table / spreadsheet icon (lucide table) -->
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-table h-12 w-12 text-blue-600" aria-hidden="true"><path d="M12 3v18"></path><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path></svg>
-            <div class="text-xl font-semibold my-2">Cost Estimates</div>
-            <p class="text-gray-600">The entire bid preparation process, distilled into one, easy platform that adapts to how your company actually performs. Add context. Get the estimate. Refine with confidence.</p>
-          </div>
-          <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-            <!-- CalendarCheck2 icon -->
-            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-12 w-12 text-blue-600"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg>
-            <div class="text-xl font-semibold my-2">Schedules</div>
-            <p class="text-gray-600">Scheduling used to require a separate tool. ConstructWise generates the CPM schedule from the same context that built the bid &mdash; and acts as your planning teammate to manage and optimize.</p>
-          </div>
-          <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-            <!-- User icon -->
-            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-12 w-12 text-blue-600"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-            <div class="text-xl font-semibold my-2">Forecasting</div>
-            <p class="text-gray-600">Every bid and schedule, run against thousands of possible futures before you submit. See the risk. Know your chances.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="py-20 px-4">
-      <div class="container mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2 class="text-4xl font-bold text-gray-900 mb-6">Generate High Quality Cost Estimates</h2>
-            <p class="text-lg text-gray-600 mb-6">
-              Transform your proposal process with ConstructWise's advanced AI engine. Generate comprehensive, tailored proposals in a fraction of the time, so you can:
-            </p>
-            <ul class="space-y-3 mb-8 text-lg text-gray-700">
-              <li class="flex items-start gap-3">
-                <svg class="h-5 w-5 text-blue-600 mt-1 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                <span>Spend more time focusing on the client</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <svg class="h-5 w-5 text-blue-600 mt-1 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                <span>Check the project details in a way only a human could</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <svg class="h-5 w-5 text-blue-600 mt-1 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                <span>Think on a deeper level about the project strategy, risks, and action plans</span>
-              </li>
-            </ul>
-          </div>
-          <div class="bg-gray-100 rounded-xl p-6 shadow-inner">
-            <div class="aspect-video bg-white rounded-lg shadow-lg overflow-hidden">
-              <svg viewBox="0 0 560 315" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-                <!-- App chrome -->
-                <rect width="560" height="315" fill="white"/>
-                <!-- Header bar -->
-                <rect x="20" y="16" width="520" height="36" rx="6" fill="#f8fafc"/>
-                <rect x="32" y="26" width="80" height="16" rx="4" fill="#2563eb"/>
-                <rect x="130" y="26" width="50" height="16" rx="4" fill="#e2e8f0"/>
-                <rect x="196" y="26" width="50" height="16" rx="4" fill="#e2e8f0"/>
-                <!-- Spreadsheet: cost estimate rows -->
-                <rect x="20" y="64" width="520" height="28" rx="4" fill="#eff6ff"/>
-                <text x="32" y="83" font-family="system-ui" font-size="11" font-weight="600" fill="#1e40af">CSI Division</text>
-                <text x="180" y="83" font-family="system-ui" font-size="11" font-weight="600" fill="#1e40af">Description</text>
-                <text x="340" y="83" font-family="system-ui" font-size="11" font-weight="600" fill="#1e40af">Qty</text>
-                <text x="400" y="83" font-family="system-ui" font-size="11" font-weight="600" fill="#1e40af">Unit Cost</text>
-                <text x="480" y="83" font-family="system-ui" font-size="11" font-weight="600" fill="#1e40af">Total</text>
-                <!-- Row 1 -->
-                <rect x="20" y="96" width="520" height="26" rx="0" fill="white"/>
-                <line x1="20" y1="122" x2="540" y2="122" stroke="#f1f5f9" stroke-width="1"/>
-                <text x="32" y="113" font-family="system-ui" font-size="10" fill="#475569">03 30 00</text>
-                <text x="180" y="113" font-family="system-ui" font-size="10" fill="#475569">Cast-in-Place Concrete</text>
-                <text x="340" y="113" font-family="system-ui" font-size="10" fill="#475569">2,450 CY</text>
-                <text x="400" y="113" font-family="system-ui" font-size="10" fill="#475569">$185.00</text>
-                <text x="480" y="113" font-family="system-ui" font-size="10" font-weight="600" fill="#1e3a5f">$453,250</text>
-                <!-- Row 2 -->
-                <rect x="20" y="122" width="520" height="26" rx="0" fill="#fafbfd"/>
-                <line x1="20" y1="148" x2="540" y2="148" stroke="#f1f5f9" stroke-width="1"/>
-                <text x="32" y="139" font-family="system-ui" font-size="10" fill="#475569">05 12 00</text>
-                <text x="180" y="139" font-family="system-ui" font-size="10" fill="#475569">Structural Steel Framing</text>
-                <text x="340" y="139" font-family="system-ui" font-size="10" fill="#475569">186 TON</text>
-                <text x="400" y="139" font-family="system-ui" font-size="10" fill="#475569">$4,200.00</text>
-                <text x="480" y="139" font-family="system-ui" font-size="10" font-weight="600" fill="#1e3a5f">$781,200</text>
-                <!-- Row 3 -->
-                <rect x="20" y="148" width="520" height="26" rx="0" fill="white"/>
-                <line x1="20" y1="174" x2="540" y2="174" stroke="#f1f5f9" stroke-width="1"/>
-                <text x="32" y="165" font-family="system-ui" font-size="10" fill="#475569">26 00 00</text>
-                <text x="180" y="165" font-family="system-ui" font-size="10" fill="#475569">Electrical</text>
-                <text x="340" y="165" font-family="system-ui" font-size="10" fill="#475569">1 LS</text>
-                <text x="400" y="165" font-family="system-ui" font-size="10" fill="#475569">$920,000</text>
-                <text x="480" y="165" font-family="system-ui" font-size="10" font-weight="600" fill="#1e3a5f">$920,000</text>
-                <!-- Row 4 -->
-                <rect x="20" y="174" width="520" height="26" rx="0" fill="#fafbfd"/>
-                <line x1="20" y1="200" x2="540" y2="200" stroke="#f1f5f9" stroke-width="1"/>
-                <text x="32" y="191" font-family="system-ui" font-size="10" fill="#475569">09 90 00</text>
-                <text x="180" y="191" font-family="system-ui" font-size="10" fill="#475569">Painting &amp; Coating</text>
-                <text x="340" y="191" font-family="system-ui" font-size="10" fill="#475569">48,000 SF</text>
-                <text x="400" y="191" font-family="system-ui" font-size="10" fill="#475569">$3.75</text>
-                <text x="480" y="191" font-family="system-ui" font-size="10" font-weight="600" fill="#1e3a5f">$180,000</text>
-                <!-- AI confidence badge -->
-                <rect x="20" y="216" width="520" height="44" rx="8" fill="#f0fdf4"/>
-                <rect x="32" y="226" width="10" height="10" rx="5" fill="#22c55e"/>
-                <text x="50" y="235" font-family="system-ui" font-size="11" font-weight="600" fill="#166534">AI Confidence: 94%</text>
-                <text x="200" y="235" font-family="system-ui" font-size="10" fill="#475569">Based on 12 similar past projects</text>
-                <!-- Cost summary bar -->
-                <rect x="32" y="244" width="200" height="6" rx="3" fill="#bbf7d0"/>
-                <rect x="32" y="244" width="188" height="6" rx="3" fill="#22c55e"/>
-                <!-- Total -->
-                <rect x="20" y="272" width="520" height="30" rx="6" fill="#1e40af"/>
-                <text x="32" y="291" font-family="system-ui" font-size="12" font-weight="700" fill="white">Project Total</text>
-                <text x="440" y="291" font-family="system-ui" font-size="13" font-weight="700" fill="white">$2,334,450</text>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="py-20 px-4 bg-gray-100">
-      <div class="container mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div class="bg-white rounded-xl p-6 shadow-lg">
-            <div class="aspect-video bg-white rounded-lg overflow-hidden">
-              <svg viewBox="0 0 560 315" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-                <rect width="560" height="315" fill="white"/>
-                <!-- Header -->
-                <rect x="20" y="16" width="520" height="36" rx="6" fill="#f8fafc"/>
-                <rect x="32" y="26" width="100" height="16" rx="4" fill="#2563eb"/>
-                <rect x="148" y="26" width="60" height="16" rx="4" fill="#e2e8f0"/>
-                <!-- Gantt chart header -->
-                <rect x="20" y="64" width="140" height="24" rx="4" fill="#eff6ff"/>
-                <text x="32" y="80" font-family="system-ui" font-size="10" font-weight="600" fill="#1e40af">Activity</text>
-                <!-- Timeline months -->
-                <text x="180" y="80" font-family="system-ui" font-size="9" fill="#94a3b8">Jan</text>
-                <text x="228" y="80" font-family="system-ui" font-size="9" fill="#94a3b8">Feb</text>
-                <text x="276" y="80" font-family="system-ui" font-size="9" fill="#94a3b8">Mar</text>
-                <text x="324" y="80" font-family="system-ui" font-size="9" fill="#94a3b8">Apr</text>
-                <text x="372" y="80" font-family="system-ui" font-size="9" fill="#94a3b8">May</text>
-                <text x="420" y="80" font-family="system-ui" font-size="9" fill="#94a3b8">Jun</text>
-                <text x="468" y="80" font-family="system-ui" font-size="9" fill="#94a3b8">Jul</text>
-                <text x="516" y="80" font-family="system-ui" font-size="9" fill="#94a3b8">Aug</text>
-                <!-- Grid lines -->
-                <line x1="170" y1="64" x2="170" y2="270" stroke="#f1f5f9" stroke-width="1"/>
-                <line x1="218" y1="88" x2="218" y2="270" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4 4"/>
-                <line x1="266" y1="88" x2="266" y2="270" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4 4"/>
-                <line x1="314" y1="88" x2="314" y2="270" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4 4"/>
-                <line x1="362" y1="88" x2="362" y2="270" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4 4"/>
-                <line x1="410" y1="88" x2="410" y2="270" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4 4"/>
-                <line x1="458" y1="88" x2="458" y2="270" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4 4"/>
-                <line x1="506" y1="88" x2="506" y2="270" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4 4"/>
-                <!-- Row 1: Site Preparation -->
-                <text x="32" y="108" font-family="system-ui" font-size="10" fill="#475569">Site Preparation</text>
-                <rect x="180" y="96" width="72" height="18" rx="4" fill="#2563eb"/>
-                <!-- Row 2: Foundation -->
-                <text x="32" y="136" font-family="system-ui" font-size="10" fill="#475569">Foundation</text>
-                <rect x="240" y="124" width="96" height="18" rx="4" fill="#3b82f6"/>
-                <!-- Row 3: Structural Steel -->
-                <text x="32" y="164" font-family="system-ui" font-size="10" fill="#475569">Structural Steel</text>
-                <rect x="314" y="152" width="120" height="18" rx="4" fill="#60a5fa"/>
-                <!-- Row 4: MEP Rough-in -->
-                <text x="32" y="192" font-family="system-ui" font-size="10" fill="#475569">MEP Rough-in</text>
-                <rect x="362" y="180" width="96" height="18" rx="4" fill="#93c5fd"/>
-                <!-- Row 5: Exterior Envelope -->
-                <text x="32" y="220" font-family="system-ui" font-size="10" fill="#475569">Exterior Envelope</text>
-                <rect x="410" y="208" width="96" height="18" rx="4" fill="#818cf8"/>
-                <!-- Row 6: Interior Finishes -->
-                <text x="32" y="248" font-family="system-ui" font-size="10" fill="#475569">Interior Finishes</text>
-                <rect x="458" y="236" width="72" height="18" rx="4" fill="#a78bfa"/>
-                <!-- Dependency arrows -->
-                <path d="M252 114 L252 120 L248 124" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
-                <path d="M336 142 L336 148 L322 152" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
-                <path d="M434 170 L434 176 L370 180" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
-                <!-- Critical path indicator -->
-                <rect x="20" y="272" width="520" height="30" rx="6" fill="#fef3c7"/>
-                <rect x="32" y="282" width="8" height="8" rx="4" fill="#f59e0b"/>
-                <text x="48" y="290" font-family="system-ui" font-size="10" font-weight="600" fill="#92400e">Critical Path: 214 days</text>
-                <text x="240" y="290" font-family="system-ui" font-size="10" fill="#78716c">Float available on 3 activities</text>
-              </svg>
-            </div>
-          </div>
-          <div>
-            <h2 class="text-4xl font-bold text-gray-900 mb-6">Construction Schedule Optimization</h2>
-            <p class="text-lg text-gray-600 mb-8">
-              Leverage our intelligence platform to create and optimize construction schedules based on your company's historical data. Model your timelines, resource needs, and potential risks before making decisions.
-            </p>
-            <div class="space-y-4 mb-8">
-              <div class="flex items-center space-x-3">
-                <div class="text-2xl font-bold text-blue-600 mb-2">95% accuracy</div>
-                <span class="text-gray-700">In timeline predictions</span>
-              </div>
-              <div class="flex items-center space-x-3">
-                <div class="text-2xl font-bold text-blue-600 mb-2">40% reduction</div>
-                <span class="text-gray-700">In project delays</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="py-20 px-4">
-      <div class="container mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2 class="text-4xl font-bold text-gray-900 mb-6">Conversational AI, grounded in your own data</h2>
-            <p class="text-lg text-gray-600 mb-8">
-              Drag in your historical bids, schedules, and project files &mdash; then ask ConstructWise anything in plain English. Get answers based on your company's actual job history, not generic averages or someone else's data.
-            </p>
-            <div class="space-y-4 mb-8">
-              <div class="flex items-center space-x-3">
-                <div class="text-2xl font-bold text-blue-600 mb-2">Plain-English answers</div>
-                <span class="text-gray-700">Ask about any bid, schedule, or document</span>
-              </div>
-              <div class="flex items-center space-x-3">
-                <div class="text-2xl font-bold text-blue-600 mb-2">Actionable insights</div>
-                <span class="text-gray-700">Grounded in your company's own job history</span>
-              </div>
-            </div>
-          </div>
-          <div class="bg-gray-100 rounded-xl p-6 shadow-inner">
-            <div class="aspect-video bg-white rounded-lg shadow-lg overflow-hidden">
-              <svg viewBox="0 0 560 315" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-                <rect width="560" height="315" fill="white"/>
-                <!-- Chat interface header -->
-                <rect x="20" y="16" width="520" height="36" rx="6" fill="#f8fafc"/>
-                <rect x="32" y="26" width="12" height="12" rx="6" fill="#22c55e"/>
-                <text x="50" y="35" font-family="system-ui" font-size="11" font-weight="600" fill="#1e3a5f">ConstructWise AI</text>
-                <!-- Your uploaded data sources -->
-                <rect x="330" y="22" width="38" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
-                <text x="349" y="37" font-family="system-ui" font-size="8" font-weight="500" fill="#2563eb" text-anchor="middle">Bids</text>
-                <rect x="376" y="22" width="62" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
-                <text x="407" y="37" font-family="system-ui" font-size="8" font-weight="500" fill="#2563eb" text-anchor="middle">Schedules</text>
-                <rect x="446" y="22" width="58" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
-                <text x="475" y="37" font-family="system-ui" font-size="8" font-weight="500" fill="#2563eb" text-anchor="middle">Drawings</text>
-                <rect x="512" y="22" width="42" height="22" rx="11" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
-                <text x="533" y="37" font-family="system-ui" font-size="8" font-weight="500" fill="#16a34a" text-anchor="middle">Costs</text>
-                <!-- User message -->
-                <rect x="200" y="68" width="340" height="36" rx="12" fill="#2563eb"/>
-                <text x="216" y="90" font-family="system-ui" font-size="10" fill="white">How does our concrete cost compare to last 5 bids?</text>
-                <!-- AI response -->
-                <rect x="20" y="116" width="400" height="120" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-                <text x="36" y="136" font-family="system-ui" font-size="10" fill="#475569">Your concrete costs are trending 12% above your</text>
-                <text x="36" y="150" font-family="system-ui" font-size="10" fill="#475569">5-bid average. Here's the breakdown:</text>
-                <!-- Mini bar chart inside response -->
-                <rect x="36" y="162" width="16" height="52" rx="3" fill="#bfdbfe"/>
-                <rect x="58" y="172" width="16" height="42" rx="3" fill="#bfdbfe"/>
-                <rect x="80" y="168" width="16" height="46" rx="3" fill="#bfdbfe"/>
-                <rect x="102" y="178" width="16" height="36" rx="3" fill="#bfdbfe"/>
-                <rect x="124" y="158" width="16" height="56" rx="3" fill="#f87171"/>
-                <text x="36" y="226" font-family="system-ui" font-size="8" fill="#94a3b8">Bid 1</text>
-                <text x="58" y="226" font-family="system-ui" font-size="8" fill="#94a3b8">Bid 2</text>
-                <text x="80" y="226" font-family="system-ui" font-size="8" fill="#94a3b8">Bid 3</text>
-                <text x="102" y="226" font-family="system-ui" font-size="8" fill="#94a3b8">Bid 4</text>
-                <text x="120" y="226" font-family="system-ui" font-size="8" font-weight="600" fill="#ef4444">Current</text>
-                <!-- Insight callout -->
-                <rect x="180" y="162" width="224" height="52" rx="8" fill="#fefce8" stroke="#fde68a" stroke-width="1"/>
-                <text x="196" y="182" font-family="system-ui" font-size="9" font-weight="600" fill="#92400e">Recommendation</text>
-                <text x="196" y="196" font-family="system-ui" font-size="9" fill="#78716c">Consider rebidding concrete sub</text>
-                <text x="196" y="208" font-family="system-ui" font-size="9" fill="#78716c">based on regional pricing data</text>
-                <!-- Input bar -->
-                <rect x="20" y="252" width="520" height="40" rx="20" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
-                <text x="44" y="276" font-family="system-ui" font-size="10" fill="#94a3b8">Ask about your project data...</text>
-                <rect x="490" y="260" width="40" height="24" rx="12" fill="#2563eb"/>
-                <text x="502" y="276" font-family="system-ui" font-size="10" fill="white">Ask</text>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="py-20 px-4 bg-gray-100">
-      <div class="container mx-auto">
-        <div class="flex justify-center items-center">
-          <h2 class="text-4xl font-bold text-gray-900 mb-10">How to Get Started</h2>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
-          <div class="flex flex-col items-center">
-            <div class="w-[60px] h-[60px] text-2xl font-bold bg-blue-600 text-white rounded-full flex items-center justify-center mb-4">
-              1
-            </div>
-            <h2 class="text-4xl font-semibold text-gray-900 mb-6 text-center">Sign up</h2>
-            <p class="text-lg text-gray-600 mb-8 text-center">
-              Subscribe to ConstructWise &mdash; your trusted, daily cost proposal and schedule management platform.
-            </p>
-          </div>
-          <div class="flex flex-col items-center">
-            <div class="w-[60px] h-[60px] text-2xl font-bold bg-blue-600 text-white rounded-full flex items-center justify-center mb-4">
-              2
-            </div>
-            <h2 class="text-4xl font-semibold text-gray-900 mb-6 text-center">Upload files</h2>
-            <p class="text-lg text-gray-600 mb-8 text-center">
-              Drag-and-drop your historical construction files so ConstructWise can ground its AI in your company's real bids, costs, and schedules.
-            </p>
-          </div>
-          <div class="flex flex-col items-center">
-            <div class="w-[60px] h-[60px] text-2xl font-bold bg-blue-600 text-white rounded-full flex items-center justify-center mb-4">
-              3
-            </div>
-            <h2 class="text-4xl font-semibold text-gray-900 mb-6 text-center">Generate &amp; optimize</h2>
-            <p class="text-lg text-gray-600 mb-8 text-center max-w-md">
-              Create accurate cost estimates and optimized construction schedules with our intelligence platform.
-            </p>
-          </div>
-        </div>
-
-        <!-- Working session CTA -->
-        <div class="mt-8 flex flex-col items-center text-center gap-4">
-          <p class="text-lg text-gray-700">See what it does on an upcoming project you're estimating or budgeting.</p>
-          <a href="/demo?from=home" class="inline-flex items-center justify-center h-12 px-7 rounded-lg bg-blue-600 text-white text-base font-semibold shadow-sm hover:bg-blue-700 transition-colors">
-            Request a Working Session &rarr;
-          </a>
-          <p class="text-sm text-gray-500">30 minutes, on a real construction plan set.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="py-20 px-4 bg-blue-600">
-      <div class="container mx-auto text-center">
-        <h2 class="text-4xl font-bold text-white mb-6">Elevate Your Construction Planning Today</h2>
-        <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-          Join other innovative construction companies who are leveraging ConstructWise's vertical AI to generate better cost estimates and construction schedules.
-        </p>
-      </div>
-    </section>
+    <main class="hp"><section class="hero h1a"><div class="wrap hc"><h1 style="font-size:clamp(40px,5.6vw,80px)">Price the built world <span class="u">with confidence.</span></h1>
+<p class="lede">ConstructWise is where general contractors and specialty trades build bids they trust: higher standards, sharper judgment and a system that adapts to how your firm works, from the first draft to the final check.</p><div class="acts"><a class="btn btn-p" href="/demo?from=home-hero">Book a working session <span aria-hidden="true">→</span></a><a class="btn btn-g" href="/solutions">See what's included</a></div><p class="fine">A 30-minute session on a job you already priced</p></div></section><section class="sec" style="padding-bottom:0"><div class="wrap"><div class="sh"><span class="eb">Across the team</span><h2>A team that moves in step.</h2><p>Your firm&rsquo;s standards, experience and past bids stay in one place, so everyone on the team works from the same page, whoever is at the desk and whichever bid is next.</p></div></div></section><section class="ph" style="padding-top:clamp(4px,1vw,16px)"><div class="wrap"><img src="/home/estimating-team-1200.webp" srcset="/home/estimating-team-1200.webp 1200w, /home/estimating-team-2200.webp 2200w" sizes="(max-width: 1240px) 100vw, 1200px" width="2200" height="1238" fetchpriority="high" decoding="async" alt="Four estimators around a table, with callouts to the cost estimate, floor plan and quote leveling"></div></section><section class="hero h1b"><p class="cap" style="text-align:center">Sample project · Riverside Medical Pavilion</p><div class="railwrap" style="margin-top:18px"><div class="rail"><div class="art a-draw"><span class="ov" style="color:#82652f">Drawing analysis</span><h5>Scope found on the sheet</h5>
+<svg viewBox="0 0 262 176" style="width:100%" aria-hidden="true"><rect x="2" y="2" width="258" height="172" fill="#fff" stroke="#bd9d6d"/>
+<g stroke="#eadfca"><path d="M44 2v172M88 2v172M132 2v172M176 2v172M220 2v172M2 44h258M2 88h258M2 132h258"/></g>
+<g fill="none" stroke="#8b7a5a" stroke-width="1.5"><path d="M24 26H238V150H24z M24 82H116V150 M116 26V82 M170 26V102H238"/></g>
+<g fill="#e8efff" stroke="#1d4ed8"><rect x="122" y="32" width="42" height="64"/><rect x="176" y="108" width="56" height="36"/></g>
+<g font-family="IBM Plex Mono,monospace" font-size="9" fill="#fff" text-anchor="middle"><circle cx="60" cy="116" r="10" fill="#1e2b49"/><text x="60" y="119.4">1</text><circle cx="143" cy="64" r="10" fill="#1e2b49"/><text x="143" y="67.4">2</text><circle cx="204" cy="126" r="10" fill="#1e2b49"/><text x="204" y="129.4">3</text></g></svg>
+<ul class="mini"><li><i>1</i>Slab on grade<b>03</b></li><li><i>2</i>Rated partitions<b>09</b></li><li><i>3</i>Roof drainage<b>22</b></li></ul>
+<small>Each item lands in your draft, ready to refine</small></div><div class="art a-draft"><span class="ov">First draft</span><h5>A detailed first draft</h5>
+<div class="files"><span>Plans</span><span>Basis of design</span><span>Specs</span><span>RFP</span></div>
+<div class="tbl"><div><span>03 · Concrete</span><b>$1.84M</b></div><div><span>05 · Metals</span><b>$2.10M</b></div><div><span>07 · Thermal &amp; moisture</span><b>$0.96M</b></div><div><span>09 · Finishes</span><b>$1.37M</b></div><div><span>26 · Electrical</span><b>$2.03M</b></div></div>
+<small>Plus every other division, yours to tweak</small></div><div class="art a-sched"><span class="ov" style="color:#92400e">Schedule &amp; production</span><h5 style="color:#78350f">A timeline built on production</h5>
+<div class="pr"><div class="r"><span>Footings</span><em>14 / day</em></div><div class="b"><u style="left:0;width:24%"></u></div>
+<div class="r"><span>Slab pours</span><em>3,200 SF / day</em></div><div class="b"><u style="left:16%;width:30%"></u></div>
+<div class="r"><span>Steel erection</span><em>38 pieces / day</em></div><div class="b"><u style="left:34%;width:34%"></u></div>
+<div class="r"><span>Framing &amp; rough-in</span><em>by floor</em></div><div class="b"><u style="left:52%;width:34%"></u></div>
+<div class="r"><span>Finishes</span><em>by area</em></div><div class="b"><u style="left:70%;width:30%"></u></div></div>
+<small style="color:#78350f">Durations follow the rates your crews hit</small></div><div class="art a-scope"><span class="ov" style="color:var(--green)">Trade coverage</span><h5 style="color:#14532d">Every trade covered</h5>
+<div class="trd"><div><span>Concrete</span><em>4 quotes</em><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span>Mechanical</span><em>3 quotes</em><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span>Electrical</span><em>3 quotes</em><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span>Glazing</span><em>2 quotes</em><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="w"><span>Fire protection</span><em>1 quote</em><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#d97706"/><path d="M8 4.2v4.4M8 10.8v.9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div></div>
+<small style="color:#14532d;margin-top:auto">23 of 24 trades covered. One left for your call.</small></div><div class="art a-level"><span class="ov" style="color:var(--blue-d)">Bid leveling</span><h5>Quotes leveled, side by side</h5>
+<div class="lv"><div class="h"><span></span><b>A</b><b>B</b><b>C</b><b>D</b></div>
+<div class="p"><span>Quote</span><b>$1.42M</b><b>$1.31M</b><b>$1.47M</b><b>$1.39M</b></div>
+<div><span>Controls</span><i class="y"></i><i class="n"></i><i class="y"></i><i class="y"></i></div>
+<div><span>Balancing</span><i class="y"></i><i class="y"></i><i class="y"></i><i class="n"></i></div>
+<div><span>Permits</span><i class="y"></i><i class="n"></i><i class="y"></i><i class="y"></i></div>
+<div class="p t"><span>Leveled</span><b>$1.42M</b><b>$1.43M</b><b>$1.47M</b><b>$1.40M</b></div></div>
+<small>Gaps priced in, so quotes compare like for like</small></div><div class="art a-hist"><span class="ov" style="color:var(--blue-d)">Your cost history</span><h5>Your history, in view</h5>
+<div class="chips"><span>Bid proposals</span><span>Cost summaries</span><span>Cost histories</span></div>
+<svg viewBox="0 0 262 118" style="width:100%" aria-hidden="true"><path d="M8 84H254" stroke="#93c5fd"/>
+<g stroke="#bfdbfe"><path d="M8 80v8M76 80v8M144 80v8M212 80v8M254 80v8"/></g>
+<g fill="#1d4ed8" opacity=".55"><circle cx="46" cy="70" r="6"/><circle cx="82" cy="58" r="6"/><circle cx="104" cy="66" r="6"/><circle cx="126" cy="52" r="6"/><circle cx="150" cy="62" r="6"/><circle cx="178" cy="46" r="6"/><circle cx="206" cy="68" r="6"/></g>
+<path d="M136 18V80" stroke="#1e2b49" stroke-width="1.4" stroke-dasharray="3 3"/><rect x="100" y="2" width="72" height="20" rx="6" fill="#1e2b49"/><text x="136" y="15.6" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#fff">THIS BID</text>
+<circle cx="136" cy="80" r="7" fill="#1e2b49" stroke="#fff" stroke-width="2"/>
+<text x="8" y="106" font-family="IBM Plex Mono,monospace" font-size="9" fill="#5b7bc9">LOWER $/SF</text><text x="254" y="106" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9" fill="#5b7bc9">HIGHER</text></svg>
+<div class="tbl"><div><span>Harbor Clinic</span><b>$412 / SF</b></div><div><span>Westgate Elementary</span><b>$368 / SF</b></div></div>
+<small>Similar past jobs, right where you price</small></div><div class="art a-range"><span class="ov" style="color:var(--blue-d)">Where the number lands</span><h5>The full spread, not one number</h5>
+<svg viewBox="0 0 262 192" style="width:100%" aria-hidden="true"><path d="M3 170H259" stroke="#7aa7e8"/><rect x="3" y="165.7" width="7.2" height="4.3" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="11" y="161.3" width="7.2" height="8.7" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="19" y="154.1" width="7.2" height="15.9" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="27" y="141.0" width="7.2" height="29.0" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="35" y="120.7" width="7.2" height="49.3" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="43" y="94.6" width="7.2" height="75.4" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="51" y="74.3" width="7.2" height="95.7" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="59" y="88.8" width="7.2" height="81.2" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="67" y="109.1" width="7.2" height="60.9" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="75" y="91.7" width="7.2" height="78.3" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="83" y="62.7" width="7.2" height="107.3" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="91" y="36.6" width="7.2" height="133.4" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="99" y="25.0" width="7.2" height="145.0" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="107" y="48.2" width="7.2" height="121.8" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="115" y="80.1" width="7.2" height="89.9" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="123" y="100.4" width="7.2" height="69.6" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="131" y="112.0" width="7.2" height="58.0" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="139" y="97.5" width="7.2" height="72.5" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="147" y="117.8" width="7.2" height="52.2" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="155" y="129.4" width="7.2" height="40.6" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="163" y="138.1" width="7.2" height="31.9" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="171" y="132.3" width="7.2" height="37.7" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="179" y="146.8" width="7.2" height="23.2" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="187" y="152.6" width="7.2" height="17.4" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="195" y="149.7" width="7.2" height="20.3" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="203" y="141.0" width="7.2" height="29.0" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="211" y="155.5" width="7.2" height="14.5" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="219" y="158.4" width="7.2" height="11.6" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="227" y="152.6" width="7.2" height="17.4" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="235" y="162.8" width="7.2" height="7.2" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="243" y="164.2" width="7.2" height="5.8" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="251" y="165.7" width="7.2" height="4.3" rx="1.6" fill="#93c5fd" opacity=".8"/>
+<path d="M102 22V170" stroke="#1e2b49" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="102" cy="25" r="4.5" fill="#1e2b49"/>
+<text x="96" y="18" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#1e2b49">MOST LIKELY</text>
+<path d="M139 20V170" stroke="#1e2b49" stroke-width="1.2"/><rect x="109" y="3" width="60" height="17" rx="6" fill="#1e2b49"/><text x="139" y="15" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="#fff">YOUR NUMBER</text>
+<text x="256" y="128" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#1e40af">LONG TAIL</text>
+<text x="3" y="186" font-family="IBM Plex Mono,monospace" font-size="9" fill="#5b7bc9">LOW</text><text x="259" y="186" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9" fill="#5b7bc9">HIGH</text></svg>
+<div class="stats"><div><small>Low</small><b>$17.1M</b></div><div><small>Likely</small><b>$18.4M</b></div><div><small>High</small><b>$21.9M</b></div></div></div><div class="art a-math"><span class="ov">Number check</span><h5>Math verified, line by line</h5>
+<div class="mt"><div><span>Rebar placement<em>48,000 LB × $1.12</em></span><b>$53,760</b><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div><span>Concrete, 4,000 psi<em>1,260 CY × $182</em></span><b>$229,320</b><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div><span>Roofing<em>31,500 SF × $8.40</em></span><b>$264,600</b><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="w"><span>Curtain wall<em>9,400 SF · drawings show 9,820</em></span><b>$902,400</b><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#d97706"/><path d="M8 4.2v4.4M8 10.8v.9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div></div>
+<small>Three confirmed. One for your review.</small></div><div class="art a-prop"><span class="ov">Bid assembly</span><h5>Assemble the bid with clarity</h5>
+<div class="as"><div><span>Inclusions</span><b>42</b></div><div><span>Exclusions</span><b>17</b></div><div><span>Clarifications</span><b>9</b></div><div><span>Alternates</span><b>4</b></div><div><span>Qualifications</span><b>6</b></div></div>
+<div class="note"><span>2 clarifications to confirm before it goes out</span></div>
+<div class="sig"><div>Reviewed by senior estimator</div><span>Rev. C</span></div></div><div class="art a-build"><span class="ov" style="color:#82652f">Project view</span><h5>See how the project will go</h5>
+<svg viewBox="0 0 262 170" style="width:100%" aria-hidden="true"><path d="M20 150l111-64 111 64-111 20z" fill="#f3ecdf"/><polygon points="131.0,150.0 70.1,115.0 70.1,105.0 131.0,140.0" fill="#cdbb9a"/><polygon points="131.0,150.0 191.9,115.0 191.9,105.0 131.0,140.0" fill="#bfa982"/><polygon points="131.0,140.0 191.9,105.0 131.0,70.0 70.1,105.0" fill="#e6d8c0"/><polygon points="131.0,136.0 82.3,108.0 82.3,82.0 131.0,110.0" fill="#1e2b49"/><polygon points="131.0,136.0 179.7,108.0 179.7,82.0 131.0,110.0" fill="#1e40af"/><polygon points="131.0,110.0 179.7,82.0 131.0,54.0 82.3,82.0" fill="#3b5bbf"/><polygon points="131.0,110.0 82.3,82.0 82.3,56.0 131.0,84.0" fill="#3b82f6"/><polygon points="131.0,110.0 179.7,82.0 179.7,56.0 131.0,84.0" fill="#2563eb"/><polygon points="131.0,84.0 179.7,56.0 131.0,28.0 82.3,56.0" fill="#93c5fd"/><polygon points="131.0,84.0 82.3,56.0 82.3,30.0 131.0,58.0" fill="#d4bd97"/><polygon points="131.0,84.0 179.7,56.0 179.7,30.0 131.0,58.0" fill="#c2a878"/><polygon points="131.0,58.0 179.7,30.0 131.0,2.0 82.3,30.0" fill="#f3ecdf"/></svg>
+<div class="lg"><span><i style="background:#cdbb9a"></i>Foundations</span><span><i style="background:#1e40af"></i>Structure</span><span><i style="background:#3b82f6"></i>Envelope</span><span><i style="background:#c2a878"></i>Interiors</span></div>
+<div class="chips w"><span>Excel</span><span>PDF</span><span>Your schedule tool</span></div></div><div class="art a-draw" aria-hidden="true"><span class="ov" style="color:#82652f">Drawing analysis</span><h5>Scope found on the sheet</h5>
+<svg viewBox="0 0 262 176" style="width:100%" aria-hidden="true"><rect x="2" y="2" width="258" height="172" fill="#fff" stroke="#bd9d6d"/>
+<g stroke="#eadfca"><path d="M44 2v172M88 2v172M132 2v172M176 2v172M220 2v172M2 44h258M2 88h258M2 132h258"/></g>
+<g fill="none" stroke="#8b7a5a" stroke-width="1.5"><path d="M24 26H238V150H24z M24 82H116V150 M116 26V82 M170 26V102H238"/></g>
+<g fill="#e8efff" stroke="#1d4ed8"><rect x="122" y="32" width="42" height="64"/><rect x="176" y="108" width="56" height="36"/></g>
+<g font-family="IBM Plex Mono,monospace" font-size="9" fill="#fff" text-anchor="middle"><circle cx="60" cy="116" r="10" fill="#1e2b49"/><text x="60" y="119.4">1</text><circle cx="143" cy="64" r="10" fill="#1e2b49"/><text x="143" y="67.4">2</text><circle cx="204" cy="126" r="10" fill="#1e2b49"/><text x="204" y="129.4">3</text></g></svg>
+<ul class="mini"><li><i>1</i>Slab on grade<b>03</b></li><li><i>2</i>Rated partitions<b>09</b></li><li><i>3</i>Roof drainage<b>22</b></li></ul>
+<small>Each item lands in your draft, ready to refine</small></div><div class="art a-draft" aria-hidden="true"><span class="ov">First draft</span><h5>A detailed first draft</h5>
+<div class="files"><span>Plans</span><span>Basis of design</span><span>Specs</span><span>RFP</span></div>
+<div class="tbl"><div><span>03 · Concrete</span><b>$1.84M</b></div><div><span>05 · Metals</span><b>$2.10M</b></div><div><span>07 · Thermal &amp; moisture</span><b>$0.96M</b></div><div><span>09 · Finishes</span><b>$1.37M</b></div><div><span>26 · Electrical</span><b>$2.03M</b></div></div>
+<small>Plus every other division, yours to tweak</small></div><div class="art a-sched" aria-hidden="true"><span class="ov" style="color:#92400e">Schedule &amp; production</span><h5 style="color:#78350f">A timeline built on production</h5>
+<div class="pr"><div class="r"><span>Footings</span><em>14 / day</em></div><div class="b"><u style="left:0;width:24%"></u></div>
+<div class="r"><span>Slab pours</span><em>3,200 SF / day</em></div><div class="b"><u style="left:16%;width:30%"></u></div>
+<div class="r"><span>Steel erection</span><em>38 pieces / day</em></div><div class="b"><u style="left:34%;width:34%"></u></div>
+<div class="r"><span>Framing &amp; rough-in</span><em>by floor</em></div><div class="b"><u style="left:52%;width:34%"></u></div>
+<div class="r"><span>Finishes</span><em>by area</em></div><div class="b"><u style="left:70%;width:30%"></u></div></div>
+<small style="color:#78350f">Durations follow the rates your crews hit</small></div><div class="art a-scope" aria-hidden="true"><span class="ov" style="color:var(--green)">Trade coverage</span><h5 style="color:#14532d">Every trade covered</h5>
+<div class="trd"><div><span>Concrete</span><em>4 quotes</em><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span>Mechanical</span><em>3 quotes</em><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span>Electrical</span><em>3 quotes</em><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span>Glazing</span><em>2 quotes</em><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="w"><span>Fire protection</span><em>1 quote</em><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#d97706"/><path d="M8 4.2v4.4M8 10.8v.9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div></div>
+<small style="color:#14532d;margin-top:auto">23 of 24 trades covered. One left for your call.</small></div><div class="art a-level" aria-hidden="true"><span class="ov" style="color:var(--blue-d)">Bid leveling</span><h5>Quotes leveled, side by side</h5>
+<div class="lv"><div class="h"><span></span><b>A</b><b>B</b><b>C</b><b>D</b></div>
+<div class="p"><span>Quote</span><b>$1.42M</b><b>$1.31M</b><b>$1.47M</b><b>$1.39M</b></div>
+<div><span>Controls</span><i class="y"></i><i class="n"></i><i class="y"></i><i class="y"></i></div>
+<div><span>Balancing</span><i class="y"></i><i class="y"></i><i class="y"></i><i class="n"></i></div>
+<div><span>Permits</span><i class="y"></i><i class="n"></i><i class="y"></i><i class="y"></i></div>
+<div class="p t"><span>Leveled</span><b>$1.42M</b><b>$1.43M</b><b>$1.47M</b><b>$1.40M</b></div></div>
+<small>Gaps priced in, so quotes compare like for like</small></div><div class="art a-hist" aria-hidden="true"><span class="ov" style="color:var(--blue-d)">Your cost history</span><h5>Your history, in view</h5>
+<div class="chips"><span>Bid proposals</span><span>Cost summaries</span><span>Cost histories</span></div>
+<svg viewBox="0 0 262 118" style="width:100%" aria-hidden="true"><path d="M8 84H254" stroke="#93c5fd"/>
+<g stroke="#bfdbfe"><path d="M8 80v8M76 80v8M144 80v8M212 80v8M254 80v8"/></g>
+<g fill="#1d4ed8" opacity=".55"><circle cx="46" cy="70" r="6"/><circle cx="82" cy="58" r="6"/><circle cx="104" cy="66" r="6"/><circle cx="126" cy="52" r="6"/><circle cx="150" cy="62" r="6"/><circle cx="178" cy="46" r="6"/><circle cx="206" cy="68" r="6"/></g>
+<path d="M136 18V80" stroke="#1e2b49" stroke-width="1.4" stroke-dasharray="3 3"/><rect x="100" y="2" width="72" height="20" rx="6" fill="#1e2b49"/><text x="136" y="15.6" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#fff">THIS BID</text>
+<circle cx="136" cy="80" r="7" fill="#1e2b49" stroke="#fff" stroke-width="2"/>
+<text x="8" y="106" font-family="IBM Plex Mono,monospace" font-size="9" fill="#5b7bc9">LOWER $/SF</text><text x="254" y="106" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9" fill="#5b7bc9">HIGHER</text></svg>
+<div class="tbl"><div><span>Harbor Clinic</span><b>$412 / SF</b></div><div><span>Westgate Elementary</span><b>$368 / SF</b></div></div>
+<small>Similar past jobs, right where you price</small></div><div class="art a-range" aria-hidden="true"><span class="ov" style="color:var(--blue-d)">Where the number lands</span><h5>The full spread, not one number</h5>
+<svg viewBox="0 0 262 192" style="width:100%" aria-hidden="true"><path d="M3 170H259" stroke="#7aa7e8"/><rect x="3" y="165.7" width="7.2" height="4.3" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="11" y="161.3" width="7.2" height="8.7" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="19" y="154.1" width="7.2" height="15.9" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="27" y="141.0" width="7.2" height="29.0" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="35" y="120.7" width="7.2" height="49.3" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="43" y="94.6" width="7.2" height="75.4" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="51" y="74.3" width="7.2" height="95.7" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="59" y="88.8" width="7.2" height="81.2" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="67" y="109.1" width="7.2" height="60.9" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="75" y="91.7" width="7.2" height="78.3" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="83" y="62.7" width="7.2" height="107.3" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="91" y="36.6" width="7.2" height="133.4" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="99" y="25.0" width="7.2" height="145.0" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="107" y="48.2" width="7.2" height="121.8" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="115" y="80.1" width="7.2" height="89.9" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="123" y="100.4" width="7.2" height="69.6" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="131" y="112.0" width="7.2" height="58.0" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="139" y="97.5" width="7.2" height="72.5" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="147" y="117.8" width="7.2" height="52.2" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="155" y="129.4" width="7.2" height="40.6" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="163" y="138.1" width="7.2" height="31.9" rx="1.6" fill="#1d4ed8" opacity=".9"/><rect x="171" y="132.3" width="7.2" height="37.7" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="179" y="146.8" width="7.2" height="23.2" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="187" y="152.6" width="7.2" height="17.4" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="195" y="149.7" width="7.2" height="20.3" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="203" y="141.0" width="7.2" height="29.0" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="211" y="155.5" width="7.2" height="14.5" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="219" y="158.4" width="7.2" height="11.6" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="227" y="152.6" width="7.2" height="17.4" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="235" y="162.8" width="7.2" height="7.2" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="243" y="164.2" width="7.2" height="5.8" rx="1.6" fill="#93c5fd" opacity=".8"/><rect x="251" y="165.7" width="7.2" height="4.3" rx="1.6" fill="#93c5fd" opacity=".8"/>
+<path d="M102 22V170" stroke="#1e2b49" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="102" cy="25" r="4.5" fill="#1e2b49"/>
+<text x="96" y="18" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#1e2b49">MOST LIKELY</text>
+<path d="M139 20V170" stroke="#1e2b49" stroke-width="1.2"/><rect x="109" y="3" width="60" height="17" rx="6" fill="#1e2b49"/><text x="139" y="15" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="#fff">YOUR NUMBER</text>
+<text x="256" y="128" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#1e40af">LONG TAIL</text>
+<text x="3" y="186" font-family="IBM Plex Mono,monospace" font-size="9" fill="#5b7bc9">LOW</text><text x="259" y="186" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9" fill="#5b7bc9">HIGH</text></svg>
+<div class="stats"><div><small>Low</small><b>$17.1M</b></div><div><small>Likely</small><b>$18.4M</b></div><div><small>High</small><b>$21.9M</b></div></div></div><div class="art a-math" aria-hidden="true"><span class="ov">Number check</span><h5>Math verified, line by line</h5>
+<div class="mt"><div><span>Rebar placement<em>48,000 LB × $1.12</em></span><b>$53,760</b><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div><span>Concrete, 4,000 psi<em>1,260 CY × $182</em></span><b>$229,320</b><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div><span>Roofing<em>31,500 SF × $8.40</em></span><b>$264,600</b><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="w"><span>Curtain wall<em>9,400 SF · drawings show 9,820</em></span><b>$902,400</b><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#d97706"/><path d="M8 4.2v4.4M8 10.8v.9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div></div>
+<small>Three confirmed. One for your review.</small></div><div class="art a-prop" aria-hidden="true"><span class="ov">Bid assembly</span><h5>Assemble the bid with clarity</h5>
+<div class="as"><div><span>Inclusions</span><b>42</b></div><div><span>Exclusions</span><b>17</b></div><div><span>Clarifications</span><b>9</b></div><div><span>Alternates</span><b>4</b></div><div><span>Qualifications</span><b>6</b></div></div>
+<div class="note"><span>2 clarifications to confirm before it goes out</span></div>
+<div class="sig"><div>Reviewed by senior estimator</div><span>Rev. C</span></div></div><div class="art a-build" aria-hidden="true"><span class="ov" style="color:#82652f">Project view</span><h5>See how the project will go</h5>
+<svg viewBox="0 0 262 170" style="width:100%" aria-hidden="true"><path d="M20 150l111-64 111 64-111 20z" fill="#f3ecdf"/><polygon points="131.0,150.0 70.1,115.0 70.1,105.0 131.0,140.0" fill="#cdbb9a"/><polygon points="131.0,150.0 191.9,115.0 191.9,105.0 131.0,140.0" fill="#bfa982"/><polygon points="131.0,140.0 191.9,105.0 131.0,70.0 70.1,105.0" fill="#e6d8c0"/><polygon points="131.0,136.0 82.3,108.0 82.3,82.0 131.0,110.0" fill="#1e2b49"/><polygon points="131.0,136.0 179.7,108.0 179.7,82.0 131.0,110.0" fill="#1e40af"/><polygon points="131.0,110.0 179.7,82.0 131.0,54.0 82.3,82.0" fill="#3b5bbf"/><polygon points="131.0,110.0 82.3,82.0 82.3,56.0 131.0,84.0" fill="#3b82f6"/><polygon points="131.0,110.0 179.7,82.0 179.7,56.0 131.0,84.0" fill="#2563eb"/><polygon points="131.0,84.0 179.7,56.0 131.0,28.0 82.3,56.0" fill="#93c5fd"/><polygon points="131.0,84.0 82.3,56.0 82.3,30.0 131.0,58.0" fill="#d4bd97"/><polygon points="131.0,84.0 179.7,56.0 179.7,30.0 131.0,58.0" fill="#c2a878"/><polygon points="131.0,58.0 179.7,30.0 131.0,2.0 82.3,30.0" fill="#f3ecdf"/></svg>
+<div class="lg"><span><i style="background:#cdbb9a"></i>Foundations</span><span><i style="background:#1e40af"></i>Structure</span><span><i style="background:#3b82f6"></i>Envelope</span><span><i style="background:#c2a878"></i>Interiors</span></div>
+<div class="chips w"><span>Excel</span><span>PDF</span><span>Your schedule tool</span></div></div></div></div></section><section class="hero h2b "><div class="wrap hc"><h1 style="font-size:clamp(34px,4.6vw,64px)">Send every bid knowing you <span class="u">left nothing on the field.</span></h1>
+<p class="lede">ConstructWise analyzes the drawings, clarifies the scope and double-checks the math alongside your team, so you submit with the confidence of having looked everywhere.</p></div>
+<div class="wrap"><div class="sheetc" id="sheet3"><svg viewBox="0 0 1100 380" aria-hidden="true"><rect width="1100" height="380" fill="#fff"/><g stroke="#eef2f6"><path d="M0 0V380"/><path d="M40 0V380"/><path d="M80 0V380"/><path d="M120 0V380"/><path d="M160 0V380"/><path d="M200 0V380"/><path d="M240 0V380"/><path d="M280 0V380"/><path d="M320 0V380"/><path d="M360 0V380"/><path d="M400 0V380"/><path d="M440 0V380"/><path d="M480 0V380"/><path d="M520 0V380"/><path d="M560 0V380"/><path d="M600 0V380"/><path d="M640 0V380"/><path d="M680 0V380"/><path d="M720 0V380"/><path d="M760 0V380"/><path d="M800 0V380"/><path d="M840 0V380"/><path d="M880 0V380"/><path d="M920 0V380"/><path d="M960 0V380"/><path d="M1000 0V380"/><path d="M1040 0V380"/><path d="M1080 0V380"/><path d="M0 0H1100"/><path d="M0 40H1100"/><path d="M0 80H1100"/><path d="M0 120H1100"/><path d="M0 160H1100"/><path d="M0 200H1100"/><path d="M0 240H1100"/><path d="M0 280H1100"/><path d="M0 320H1100"/><path d="M0 360H1100"/></g><rect x="70" y="64" width="740" height="290" fill="#f8f9fb" stroke="#0f1b2d" stroke-width="2"/><g fill="none" stroke="#8b91a7" stroke-width="1.4"><path d="M70 170H330V354M330 170V64M330 220H560M560 64V354M560 260H810M690 64V260M440 220V354M200 170V64M200 110H330"/></g><g fill="#dbeafe" stroke="#1d4ed8"><rect x="340" y="74" width="210" height="136"/><rect x="570" y="74" width="110" height="176"/></g><g stroke="#93c5fd"><path d="M340 210l60-136"/><path d="M368 210l60-136"/><path d="M396 210l60-136"/><path d="M424 210l60-136"/><path d="M452 210l60-136"/><path d="M480 210l60-136"/><path d="M508 210l60-136"/><path d="M536 210l60-136"/><path d="M564 210l60-136"/></g><g fill="#1e2b49"><rect x="66" y="60" width="8" height="8"/><rect x="66" y="166" width="8" height="8"/><rect x="66" y="256" width="8" height="8"/><rect x="66" y="350" width="8" height="8"/><rect x="196" y="60" width="8" height="8"/><rect x="196" y="166" width="8" height="8"/><rect x="196" y="256" width="8" height="8"/><rect x="196" y="350" width="8" height="8"/><rect x="326" y="60" width="8" height="8"/><rect x="326" y="166" width="8" height="8"/><rect x="326" y="256" width="8" height="8"/><rect x="326" y="350" width="8" height="8"/><rect x="436" y="60" width="8" height="8"/><rect x="436" y="166" width="8" height="8"/><rect x="436" y="256" width="8" height="8"/><rect x="436" y="350" width="8" height="8"/><rect x="556" y="60" width="8" height="8"/><rect x="556" y="166" width="8" height="8"/><rect x="556" y="256" width="8" height="8"/><rect x="556" y="350" width="8" height="8"/><rect x="686" y="60" width="8" height="8"/><rect x="686" y="166" width="8" height="8"/><rect x="686" y="256" width="8" height="8"/><rect x="686" y="350" width="8" height="8"/><rect x="806" y="60" width="8" height="8"/><rect x="806" y="166" width="8" height="8"/><rect x="806" y="256" width="8" height="8"/><rect x="806" y="350" width="8" height="8"/></g><g fill="none" stroke="#0f1b2d" stroke-width="1"><path d="M70 40H810M70 34v12M810 34v12M70 380"/></g><text x="440" y="32" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#0f1b2d">212'-0"</text><g font-family="IBM Plex Mono,monospace" font-size="11" fill="#8b91a7" text-anchor="middle"><circle cx="70" cy="14" r="0"/></g><rect x="850" y="64" width="210" height="290" fill="#fff" stroke="#0f1b2d" stroke-width="1.6"/><path d="M850 130H1060M850 250H1060M850 300H1060" stroke="#0f1b2d"/><text x="866" y="92" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1.4" fill="#8b91a7">PROJECT</text><text x="866" y="114" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#0f1b2d">Riverside Medical</text><text x="866" y="278" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1.4" fill="#8b91a7">SHEET</text><text x="866" y="340" font-family="Inter,sans-serif" font-size="30" font-weight="700" fill="#0f1b2d">S-101</text><text x="866" y="160" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1.4" fill="#8b91a7">STRUCTURAL PLAN</text></svg><span class="sw" id="sw3"></span><span class="mk " data-p="0.14" style="left:14%;top:40%"><span class="lb">Reviewed</span></span><span class="mk " data-p="0.21" style="left:21%;top:72%"></span><span class="mk " data-p="0.31" style="left:31%;top:34%"></span><span class="mk " data-p="0.38" style="left:38%;top:66%"><span class="lb">Cross-checked</span></span><span class="mk y" data-p="0.47" style="left:47%;top:30%"><span class="lb">Your call</span></span><span class="mk " data-p="0.55" style="left:55%;top:74%"></span><span class="mk " data-p="0.63" style="left:63%;top:45%"><span class="lb">Verified</span></span><span class="mk " data-p="0.7" style="left:70%;top:66%"></span><span class="mk " data-p="0.78" style="left:78%;top:30%"></span><span class="mk y" data-p="0.84" style="left:84%;top:70%"><span class="lb">Your call</span></span><span class="mk " data-p="0.91" style="left:91%;top:44%"></span><div class="cov"><span>Looked at</span><b id="cov3">0%</b></div></div></div></section><section class="fa" aria-label="From plan to total to schedule"><div class="wrap"><p class="cap" style="margin:0 0 28px">From the total, to the timeline</p>
+<div class="fag fag2"><div class="fcol"><div class="fc c2"><span class="aib">AI</span><span class="fl">Project total</span><div class="tot">$42,680,000</div><small>Hard cost · GMP</small>
+<div class="cvr"><span>Scope coverage</span><b>96%</b></div><div class="meter"><i></i></div><span class="fl" style="margin-top:6px">Top 3 trades</span>
+<div class="tt"><div><small>Sitework</small><b>$4.2M</b></div><div><small>Structure</small><b>$12.7M</b></div><div><small>MEP</small><b>$9.8M</b></div></div></div>
+<div class="fc c3"><span class="fl">Schedule · critical path</span><div class="lgd"><span><i class="cr"></i>Critical</span><span><i class="fo"></i>Float</span></div>
+<div class="gwrap"><div class="gx"><span>Mo 3</span><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span></div><div class="gr"><span class="gb cr" style="left:0%;width:18%">Sitework</span></div><div class="gr"><span class="gb cr" style="left:12%;width:22%">Foundations</span></div><div class="gr"><span class="gb cr" style="left:28%;width:24%">Steel Erection</span></div><div class="gr"><span class="gb fo" style="left:46%;width:28%">Tilt-Up &amp; Envelope</span></div><div class="gr"><span class="gb fo" style="left:62%;width:30%">MEP &amp; Fit-Out</span></div></div>
+<div class="gf"><span class="gi">↕</span><b>Schedule alongside your estimate</b></div></div></div></div></div></section><section class="sec"><div class="wrap"><p class="man">Everything that gets built gets priced first. The people doing the pricing deserve a system they trust as much as their own judgment. <span class="u">That's what we're building.</span></p></div></section><section class="logos" aria-label="Trusted by other builders"><div class="wrap"><p class="lt">Trusted by other builders</p></div><div class="lgwrap"><div class="lgrail"><span class="lgi"><img src="/home/logos/we-oneil.webp" alt="W.E. O'Neil Construction" loading="lazy"></span><span class="lgi"><img style="max-height:78px" src="/home/logos/ironcore.webp" alt="IronCore Construction" loading="lazy"></span><span class="lgi"><img src="/home/logos/forge-industrial.webp" alt="Forge Industrial" loading="lazy"></span><span class="lgi"><img style="max-height:78px" src="/home/logos/nasco.webp" alt="NASCO" loading="lazy"></span><span class="lgi"><img src="/home/logos/rise.webp" alt="Rise Construction" loading="lazy"></span><span class="lgi"><img src="/home/logos/command-performance.webp" alt="Command Performance Constructors" loading="lazy"></span><span class="lgi" aria-hidden="true"><img src="/home/logos/we-oneil.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img style="max-height:78px" src="/home/logos/ironcore.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img src="/home/logos/forge-industrial.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img style="max-height:78px" src="/home/logos/nasco.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img src="/home/logos/rise.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img src="/home/logos/command-performance.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img src="/home/logos/we-oneil.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img style="max-height:78px" src="/home/logos/ironcore.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img src="/home/logos/forge-industrial.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img style="max-height:78px" src="/home/logos/nasco.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img src="/home/logos/rise.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img src="/home/logos/command-performance.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img src="/home/logos/we-oneil.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img style="max-height:78px" src="/home/logos/ironcore.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img src="/home/logos/forge-industrial.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img style="max-height:78px" src="/home/logos/nasco.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img src="/home/logos/rise.webp" alt="" loading="lazy"></span><span class="lgi" aria-hidden="true"><img src="/home/logos/command-performance.webp" alt="" loading="lazy"></span></div></div></section><section class="sec sand"><div class="wrap look"><div><span class="eb">Left nothing on the field</span><h2>The best bids come from teams who looked everywhere.</h2></div>
+<div><p>ConstructWise is a second pair of eyes that puts the whole picture in front of you before you make the final call.</p>
+<ul class="lk"><li><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Drawings analyzed</li><li><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Scope clarified</li><li><svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16a34a"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Math double-checked</li></ul></div></div></section><section class="ph"><div class="wrap"><img src="/home/piping-scope-1200.webp" srcset="/home/piping-scope-1200.webp 1200w, /home/piping-scope-2200.webp 2200w" sizes="(max-width: 1240px) 100vw, 1200px" width="2200" height="1238" loading="lazy" decoding="async" alt="Piping scope with callouts naming the sheet, detail and cost for each item"></div></section><section class="sec"><div class="wrap"><div class="sh"><span class="eb">How a bid comes together</span><h2>A first draft is where the estimate starts.</h2><p>Bring the drawings, basis of design, specifications and RFP. ConstructWise analyzes them and hands you a detailed first draft. From there the work is yours: collaborative, nonlinear and as messy as every real bid.</p></div>
+<div class="flow"><div class="fs"><span class="n">01</span><h3>Bring the documents</h3><p>Plans, basis of design, specifications and the RFP, plus the bid proposals and cost histories you already have.</p></div>
+<div class="fs hot"><span class="n">02</span><h3>Start from a detailed draft</h3><p>Categories and line items drawn from your documents, so you begin with the whole picture.</p></div>
+<div class="fs hot"><span class="n">03</span><h3>Refine it together</h3><p>Tweak the estimate, clarify the scope, level quotes, check the numbers and revisit the schedule, in whatever order the job demands.</p></div>
+<div class="fs"><span class="n">04</span><h3>Submit with confidence</h3><p>Send it knowing you looked everywhere and the judgment on every line was yours.</p></div></div>
+<div class="loopnote"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M6 14c0-8 22-8 22 0" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/><path d="M3 11l3 4 4-3M31 11l-3 4-4-3" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back and forth as the job demands</div></div></section><section class="ph"><div class="wrap"><img src="/home/electrical-1200.webp" srcset="/home/electrical-1200.webp 1200w, /home/electrical-2200.webp 2200w" sizes="(max-width: 1240px) 100vw, 1200px" width="2200" height="1238" loading="lazy" decoding="async" alt="Electrical contractor at a panel with callouts tied to drawing sheets"></div></section><section class="sec"><div class="wrap"><div class="sh"><span class="eb">How we look at it</span><h2>Rigor you can feel.</h2><p>Three ideas behind every ConstructWise bid.</p></div>
+<div class="bel">
+<div class="bc"><div class="vis"><svg viewBox="0 0 300 150" aria-hidden="true"><g fill="#fff" stroke="#d4daf1"><rect x="26" y="52" width="40" height="46" rx="8"/><rect x="80" y="52" width="40" height="46" rx="8"/><rect x="134" y="52" width="40" height="46" rx="8"/><rect x="188" y="52" width="40" height="46" rx="8"/><rect x="242" y="52" width="40" height="46" rx="8"/></g><g fill="#1d4ed8" opacity=".15"><rect x="26" y="52" width="40" height="46" rx="8"/><rect x="134" y="52" width="40" height="46" rx="8"/><rect x="242" y="52" width="40" height="46" rx="8"/></g><g fill="#d97706"><rect x="96" y="68" width="8" height="14"/><rect x="204" y="68" width="8" height="14"/></g><g fill="#1e2b49"><rect x="40" y="68" width="12" height="12" rx="3"/><rect x="148" y="68" width="12" height="12" rx="3"/><rect x="256" y="68" width="12" height="12" rx="3"/></g><path d="M26 118h256" stroke="#d4daf1"/></svg></div><h3>Judgment stays with the estimator</h3><p>The calls that win the work belong to the people who know the job. ConstructWise clears the way and keeps them in charge.</p></div>
+<div class="bc"><div class="vis"><svg viewBox="0 0 300 150" aria-hidden="true"><path d="M30 76h240" stroke="#0f1b2d" stroke-width="2"/><g fill="#1e2b49"><rect x="30" y="64" width="24" height="24" rx="6"/><rect x="138" y="64" width="24" height="24" rx="6"/><rect x="246" y="64" width="24" height="24" rx="6"/></g><g fill="#fff" stroke="#1d4ed8" stroke-width="2"><rect x="80" y="68" width="16" height="16" transform="rotate(45 88 76)"/><rect x="190" y="68" width="16" height="16" transform="rotate(45 198 76)"/></g><path d="M88 24v36M198 24v36" stroke="#0f1b2d" stroke-dasharray="3 4"/><rect x="40" y="14" width="220" height="14" rx="7" fill="#1e2b49"/></svg></div><h3>Your firm&rsquo;s way, shaped to each job</h3><p>Program how your firm works once, then run it on any cost estimate. Every project gets the same rigor, and each one adapts as the information evolves.</p></div>
+<div class="bc"><div class="vis"><svg viewBox="0 0 300 150" aria-hidden="true"><rect x="28" y="48" width="110" height="54" rx="10" fill="#fff" stroke="#0f1b2d"/><path d="M42 68h50M42 82h30" stroke="#d4daf1" stroke-width="5" stroke-linecap="round"/><rect x="108" y="62" width="18" height="14" rx="4" fill="#1d4ed8"/><g fill="none" stroke="#93c5fd" stroke-width="1.6"><path d="M138 75C170 75 170 30 200 30"/><path d="M138 75h62"/><path d="M138 75C170 75 170 120 200 120"/></g><g fill="#fff" stroke="#d4daf1"><rect x="200" y="18" width="76" height="24" rx="7"/><rect x="200" y="63" width="76" height="24" rx="7"/><rect x="200" y="108" width="76" height="24" rx="7"/></g><g fill="#1d4ed8"><rect x="210" y="26" width="8" height="8" rx="2"/><rect x="210" y="71" width="8" height="8" rx="2"/></g><rect x="210" y="116" width="8" height="8" rx="2" fill="#d97706"/></svg></div><h3>A number you can explain</h3><p>Before it goes out, you can say where it came from and why it holds, to your team, your owner and your surety.</p></div>
+</div></div></section><section class="sec alt"><div class="wrap"><div class="sh"><span class="eb">Across the estimating team</span><h2>Built for everyone on the cost estimate.</h2><p>From the executive who signs to the estimator in the plan set, here is where the week goes, what comes back, and what stays yours.</p></div>
+<div class="roles"><div class="rc"><div class="who"><div><h3>Presidents, owners &amp; executives</h3><span class="tag">Signs the bid</span></div><span class="n">01</span></div><p class="pov">&ldquo;I want to grow the book without wondering what we missed.&rdquo;</p><span class="lbl">Where the week goes</span><ul><li>Choosing which work to pursue</li><li>Protecting margin between bid and close-out</li><li>Trusting that every submission reflects how your firm works</li></ul><div class="back"><span class="lbl">What comes back</span><p>Bids that arrive consistent and explainable, so you can sign knowing nothing was left on the field.</p></div><div class="keeps"><span class="lbl">Stays yours</span><p>Which work to chase, and how much risk to carry.</p></div></div><div class="rc"><div class="who"><div><h3>Chief estimators &amp; heads of precon</h3><span class="tag">Runs the estimating department</span></div><span class="n">02</span></div><p class="pov">&ldquo;I think in exposure, not line items.&rdquo;</p><span class="lbl">Where the week goes</span><ul><li>Deciding which pursuits to chase</li><li>Setting contingency and fee</li><li>Keeping every estimator working the way your firm does across live bids</li><li>Walking ownership and the surety through the number</li></ul><div class="back"><span class="lbl">What comes back</span><p>A consistent way of working across every live bid, flexible to each project, and a number you can defend with confidence.</p></div><div class="keeps"><span class="lbl">Stays yours</span><p>The bid or no-bid call, and the final number.</p></div></div><div class="rc"><div class="who"><div><h3>Senior estimators</h3><span class="tag">Leads the big pursuits</span></div><span class="n">03</span></div><p class="pov">&ldquo;If my name goes on it, I need to defend every line.&rdquo;</p><span class="lbl">Where the week goes</span><ul><li>Reviewing every number before it goes out</li><li>Checking what changed since the last pass</li><li>Setting strategy on the largest pursuits</li><li>Coaching the next estimator</li></ul><div class="back"><span class="lbl">What comes back</span><p>A clear view of every assumption and every change before submission, and more time to teach.</p></div><div class="keeps"><span class="lbl">Stays yours</span><p>The judgment. ConstructWise hands it back to you.</p></div></div><div class="rc"><div class="who"><div><h3>Estimators</h3><span class="tag">Owns the unit rates</span></div><span class="n">04</span></div><p class="pov">&ldquo;I know this number. I just want my own history in front of me while I price.&rdquo;</p><span class="lbl">Where the week goes</span><ul><li>Pricing from a personal spreadsheet and the few jobs you remember</li><li>Leveling sub bids and spotting the gaps</li><li>Pulling the proposal together</li></ul><div class="back"><span class="lbl">What comes back</span><p>Your firm&rsquo;s experience beside the number you&rsquo;re pricing, and more room to question scope and call the subs.</p></div><div class="keeps"><span class="lbl">Stays yours</span><p>Every rate and every call on your bids.</p></div></div><div class="rc"><div class="who"><div><h3>Junior estimators</h3><span class="tag">Learning what good looks like</span></div><span class="n">05</span></div><p class="pov">&ldquo;I want to know why a number is what it is, not just what it is.&rdquo;</p><span class="lbl">Where the week goes</span><ul><li>Assembling bid packages and entering quantities</li><li>Learning the firm&rsquo;s standards on live pursuits</li><li>Hoping the number holds when someone asks about it</li></ul><div class="back"><span class="lbl">What comes back</span><p>A reason behind every figure, and the confidence to answer when your senior estimator asks.</p></div><div class="keeps"><span class="lbl">Stays yours</span><p>Your judgment counts from your first bid. ConstructWise helps you build it.</p></div></div></div></div></section><section class="ph"><div class="wrap"><img src="/home/concrete-pour-1200.webp" srcset="/home/concrete-pour-1200.webp 1200w, /home/concrete-pour-2200.webp 2200w" sizes="(max-width: 1240px) 100vw, 1200px" width="2200" height="1238" loading="lazy" decoding="async" alt="Concrete pour with callouts to the foundation plan, slab section and sub quote"></div></section><section class="sec sand"><div class="wrap quote"><div><span class="eb" style="display:block;margin-bottom:22px">From the estimating desk</span><blockquote>ConstructWise offloads so much of the painstaking manual processes anyone could do. It allows us to spend more time to think critically about bidding decisions and quantify how they'll impact the holistic project.</blockquote><div class="who2"><span class="av">JH</span><span><b>Jeremy Hynum</b>Estimator, Rise Construction</span></div></div>
+<div class="pf"><span class="eb">Why rigor pays</span><div class="n">2–3x</div><p>more bids per month with the same team size</p></div></div></section><section class="ph"><div class="wrap"><img src="/home/steel-frame-1200.webp" srcset="/home/steel-frame-1200.webp 1200w, /home/steel-frame-2200.webp 2200w" sizes="(max-width: 1240px) 100vw, 1200px" width="2200" height="1238" loading="lazy" decoding="async" alt="Steel frame construction site with callouts connecting the estimate to actuals"></div></section><section class="sec" style="padding-top:0"><div class="wrap"><div class="cta"><h2>Build the bids you trust.</h2><p>Bring a plan set from a recent bid. We'll build the estimate live, and you can judge it against your own number.</p><a class="btn btn-w" href="/demo?from=home-cta">Book a working session <span aria-hidden="true">→</span></a></div></div></section></main>
 
     <LandingFooter />
   </div>
 </BaseLayout>
+
+<script>
+(function(){
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var mks=[].slice.call(document.querySelectorAll('.mk')),sw=document.getElementById('sw3'),cov=document.getElementById('cov3'),box=document.getElementById('sheet3'),t0=null,raf=null,vis=true;
+function frame(ts){if(!vis){raf=null;return}if(!t0)t0=ts;var p=((ts-t0)%8200)/8200,q=Math.min(p/.92,1);sw.style.left=(q*100)+'%';cov.textContent=Math.round(q*100)+'%';mks.forEach(function(m){m.classList.toggle('on',+m.dataset.p<=q)});raf=requestAnimationFrame(frame)}
+if(reduced){mks.forEach(function(m){m.classList.add('on')});cov.textContent='100%'}
+else if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!raf){t0=null;raf=requestAnimationFrame(frame)}}).observe(box)}
+else{raf=requestAnimationFrame(frame)}
+var fa=document.querySelector('.fa');if(fa){if(reduced||!('IntersectionObserver' in window)){fa.classList.add('go')}else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){fa.classList.add('go');io.disconnect()}},{threshold:.25});io.observe(fa)}}
+})();
+</script>
