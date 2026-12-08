@@ -395,3 +395,12 @@
 .cw-pass .n { font-size: 2rem; font-weight: 800; line-height: 1; color: var(--cw-blue); letter-spacing: -.02em; }
 .cw-pass b { display: block; color: var(--cw-ink); margin: 8px 0 4px; }
 .cw-article .cw-pass p { margin: 0; font-size: .92rem; line-height: 1.5; }
+
+/* Highlight, stat row, multi-paragraph story (one-estimate-three-owner-formats) */
+.cw-article .cw-mark { background: linear-gradient(180deg, transparent 52%, #fde68a 52%); color: var(--cw-ink); padding: 0 2px; font-weight: 600; }
+.cw-article .cw-story p + p { margin-top: 1em; }
+.cw-stats { display: flex; gap: 14px; flex-wrap: wrap; margin: 1.3em 0; }
+.cw-stat { flex: 1 1 140px; padding: 14px 16px; border-radius: 12px; background: #fff; border: 1px solid var(--cw-line); }
+.cw-stat b { display: block; font-size: 1.6rem; line-height: 1.1; color: var(--cw-ink); letter-spacing: -.02em; }
+.cw-stat span { display: block; margin-top: 4px; font-size: .85rem; line-height: 1.4; color: var(--cw-muted); }
+.cw-checklist li > span { display: block; }

@@ -69,6 +69,16 @@ const tocHeadings = headings.filter(h => h.depth === 2);
         <div class="flex items-center gap-6 pb-2">
           <span class="font-mono text-xs text-gray-400 tracking-widest uppercase">{formatDate(publishDate)}</span>
           <span class="font-mono text-xs text-gray-400 tracking-widest uppercase">{readTime} min read</span>
+          <button
+            type="button"
+            id="cw-copy-link"
+            class="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-gray-200 bg-white text-xs font-semibold text-gray-600 hover:text-gray-900 hover:border-gray-300 transition-colors"
+            aria-label="Copy link to this article"
+          >
+            <svg class="cw-copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <svg class="cw-check-icon hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span class="cw-copy-text">Copy link</span>
+          </button>
         </div>
       </div>
 
@@ -139,3 +149,39 @@ const tocHeadings = headings.filter(h => h.depth === 2);
     <LandingFooter />
   </div>
 </BaseLayout>
+
+<script>
+  const btn = document.getElementById('cw-copy-link');
+  if (btn) {
+    const copyIcon = btn.querySelector('.cw-copy-icon');
+    const checkIcon = btn.querySelector('.cw-check-icon');
+    const label = btn.querySelector('.cw-copy-text');
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      const url = location.origin + location.pathname;
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      copyIcon?.classList.add('hidden');
+      checkIcon?.classList.remove('hidden');
+      if (label) label.textContent = 'Link copied';
+      btn.classList.add('text-green-700', 'border-green-300');
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        copyIcon?.classList.remove('hidden');
+        checkIcon?.classList.add('hidden');
+        if (label) label.textContent = 'Copy link';
+        btn.classList.remove('text-green-700', 'border-green-300');
+      }, 2000);
+    });
+  }
+</script>
