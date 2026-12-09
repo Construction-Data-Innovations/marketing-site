@@ -404,3 +404,23 @@
 .cw-stat b { display: block; font-size: 1.6rem; line-height: 1.1; color: var(--cw-ink); letter-spacing: -.02em; }
 .cw-stat span { display: block; margin-top: 4px; font-size: .85rem; line-height: 1.4; color: var(--cw-muted); }
 .cw-checklist li > span { display: block; }
+
+/* Exclusion-on-page-3 post: a clause lifted off a sub quote, questions said out loud,
+   claim/exclude/silent verdicts, a reading-order table, a saved-prompt chip, a blue pull quote. */
+.cw-article .cw-clause { display: block; margin: 0 0 1.25em; padding: 14px 18px; border: 1.5px dashed #d97706; border-radius: 10px; background: #fffbeb; font-family: var(--cw-mono, "Geist Mono", ui-monospace, monospace); font-size: .92rem; line-height: 1.55; color: #92400e; }
+.cw-article .cw-clause small { display: block; margin-bottom: 6px; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #b45309; font-family: inherit; }
+.cw-article .cw-story .cw-clause { margin: 1em 0; }
+.cw-article .cw-ask { font-style: italic; font-weight: 500; color: var(--cw-ink); }
+.cw-verdicts { display: flex; gap: 8px; flex-wrap: wrap; margin: .2em 0 1.4em; }
+.cw-verdict { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: .85rem; font-weight: 600; border: 1px solid; }
+.cw-verdict--claims { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
+.cw-verdict--excludes { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+.cw-verdict--silent { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+.cw-article tr.cw-row-first td { background: #fffbeb; }
+.cw-article tr.cw-row-last td { background: #eff6ff; color: #1e40af; font-weight: 600; }
+.cw-step { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #eff6ff; color: #1e40af; font-family: var(--cw-mono, "Geist Mono", ui-monospace, monospace); font-size: .8rem; }
+.cw-row-last .cw-step { background: #1e40af; color: #fff; }
+.cw-article .cw-cmd { font-family: var(--cw-mono, "Geist Mono", ui-monospace, monospace); font-size: .86em; padding: 2px 7px; border-radius: 6px; background: var(--cw-ink); color: #e2e8f0; white-space: nowrap; }
+.cw-stat--hot b { color: #1e40af; }
+.cw-article .cw-quote.cw-pull.cw-pull--blue p { color: #1e40af; }
+.cw-article .cw-quote.cw-pull.cw-pull--blue em { font-style: normal; color: var(--cw-ink); background: linear-gradient(180deg, transparent 60%, #bfdbfe 60%); }
