@@ -424,3 +424,12 @@
 .cw-stat--hot b { color: #1e40af; }
 .cw-article .cw-quote.cw-pull.cw-pull--blue p { color: #1e40af; }
 .cw-article .cw-quote.cw-pull.cw-pull--blue em { font-style: normal; color: var(--cw-ink); background: linear-gradient(180deg, transparent 60%, #bfdbfe 60%); }
+
+/* Plain article lists show their markers; in-article session CTA button */
+.cw-article > ol:not([class]) { list-style: decimal; }
+.cw-article > ul:not([class]) { list-style: disc; }
+.cw-article > ol:not([class]) > li::marker { color: var(--cw-blue); font-weight: 700; }
+.cw-article > ul:not([class]) > li::marker { color: var(--cw-blue); }
+.cw-article .cw-session .cw-label { color: #93c5fd; }
+.cw-session .cw-btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; border-radius: 8px; background: #2563eb; color: #fff; font-size: .875rem; font-weight: 600; text-decoration: none; transition: background .15s; }
+.cw-session .cw-btn:hover { background: #1d4ed8; }
