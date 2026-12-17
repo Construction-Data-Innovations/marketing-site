@@ -1,46 +1,105 @@
 ---
-// Black Friday 2026 banner (sale runs Nov 27 to Dec 4). Shows from deploy until 11:59 p.m. Pacific on Dec 4, then
-// removes itself in the visitor's browser (the site is static, so no redeploy is needed).
+// Free on-site training offer (homepage only). DEADLINE is the single source for the cutoff:
+// builds after it leave the banner out, and pages built earlier keep it hidden in the browser.
+const DEADLINE = '2026-12-27T07:59:59Z'; // 11:59:59 PM Pacific, Dec 26, 2026
+const CTA = '/pricing?utm_source=homepage&utm_medium=banner&utm_campaign=onsite-training-dec26';
+const live = Date.now() < Date.parse(DEADLINE);
 ---
-<div id="promo-banner" class="promo" role="region" aria-label="Sale">
-  <p>
-    <strong>30% off annual plans</strong>
-    <span class="promo-dates">Sale ends December 4th &middot; Demo sign-ups only</span>
-  </p>
-  <a href="/demo?from=black-friday">Book a demo &rarr;</a>
-</div>
-<script is:inline>
-  (function () {
-    var end = Date.parse('2026-12-04T23:59:00-08:00');
-    var left = end - Date.now();
-    if (left <= 0) return;
-    var root = document.documentElement;
-    root.classList.add('has-promo');
-    setTimeout(function () { root.classList.remove('has-promo'); }, left);
-  })();
-</script>
+{live && (
+  <div class="cw-promo" id="cwPromo" role="region" aria-label="Limited-time offer" data-deadline={DEADLINE} hidden>
+    <div class="cw-promo__in">
+      <p class="cw-promo__head">Free on-site training for your estimating team. Anywhere in the US. <span class="cw-promo__plan">Podium and up.</span></p>
+      <div class="cw-promo__meta">
+        <span class="cw-promo__by">On Podium and up<span class="cw-promo__date">, by Dec 26</span></span>
+        <div class="cw-promo__clock" role="timer" aria-live="off"></div>
+        <button type="button" class="cw-promo__more" aria-expanded="false" aria-controls="cwPromoFine">Offer details</button>
+        <a class="cw-promo__cta" href={CTA}>Claim your visit <span aria-hidden="true">→</span></a>
+      </div>
+      <button type="button" class="cw-promo__x" aria-label="Dismiss offer">×</button>
+    </div>
+    <p class="cw-promo__fine" id="cwPromoFine" hidden><strong>Sign up by Dec 26. We show up, set you up, and stay until your team is running bids.</strong> Offer is only available on Podium plans and higher, and applies to new paid subscriptions started by 11:59 PM Pacific on December 26, 2026. Each new customer company gets one on-site training visit at a U.S. office of its choice, scheduled together within 60 days of sign-up. ConstructWise covers travel. The visit has no cash value and can't be exchanged or transferred. One visit per company.</p>
+  </div>
+)}
+{live && (
+  <script is:inline>
+    // Runs while the page is parsing, so an expired or dismissed banner never flashes.
+    (function () {
+      var w = document.getElementById('cwPromo');
+      var deadline = Date.parse(w.dataset.deadline);
+      try { if (localStorage.getItem('cwPromoDismissed') === '1') return; } catch (e) {}
+      if (Date.now() >= deadline) return;
+      var el = w.querySelector('.cw-promo__clock'), f = w.querySelector('.cw-promo__fine'), b = w.querySelector('.cw-promo__more');
+      var t;
+      b.onclick = function () { f.hidden = !f.hidden; b.setAttribute('aria-expanded', String(!f.hidden)); };
+      w.querySelector('.cw-promo__x').onclick = function () {
+        w.hidden = true; clearInterval(t);
+        try { localStorage.setItem('cwPromoDismissed', '1'); } catch (e) {}
+      };
+      function p(n) { return (n < 10 ? '0' : '') + n; }
+      function tick() {
+        var ms = deadline - Date.now();
+        if (ms <= 0) { w.hidden = true; clearInterval(t); return; }
+        var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+        var last = ms < 172800000;
+        w.classList.toggle('is-last', last);
+        var c = last ? [[p(h + d * 24), 'h'], [p(m), 'm'], [p(x), 's']] : [[d, 'd'], [p(h), 'h'], [p(m), 'm']];
+        el.innerHTML = c.map(function (a) { return '<span>' + a[0] + '<small>' + a[1] + '</small></span>'; }).join('');
+        el.setAttribute('aria-label', 'Offer ends in ' + d + ' days ' + h + ' hours ' + m + ' minutes');
+      }
+      tick();
+      w.hidden = false;
+      t = setInterval(tick, 1000);
+    })();
+  </script>
+)}
 
 <style is:global>
-  html { --promo-h: 0px; }
-  html.has-promo { --promo-h: 48px; }
-  .promo { display: none; }
-  html.has-promo .promo {
-    display: flex; align-items: center; justify-content: center; gap: 20px;
-    height: var(--promo-h); padding: 0 16px;
-    background: #fbbf24; color: #111827; font-size: 15px; line-height: 1.3;
-  }
-  .promo p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 12px; }
-  .promo strong { font-weight: 800; }
-  .promo a {
-    flex-shrink: 0; border-radius: 8px; background: #111827; color: #fff;
-    padding: 6px 14px; font-size: 14px; font-weight: 600;
-  }
-  .promo a:hover { background: #1e40af; }
-  .promo-offset { padding-top: calc(5rem + var(--promo-h)); }
-  @media (max-width: 640px) {
-    html.has-promo { --promo-h: 84px; }
-    html.has-promo .promo { justify-content: space-between; gap: 12px; font-size: 14px; }
-    .promo p { flex-direction: column; align-items: flex-start; column-gap: 8px; }
-    .promo-dates { font-size: 12px; }
-  }
+/* Type is inherited from the body (Geist) so the bar matches the nav beneath it. */
+.cw-promo { --ink: #0f1b2d; container-type: inline-size; background: #fbbf24; color: var(--ink); position: relative; }
+.cw-promo[hidden], .cw-promo__fine[hidden] { display: none; }
+.cw-promo__in { display: flex; align-items: center; justify-content: center; gap: 6px 20px; padding: 6px 52px 6px 20px; font-size: 14px; line-height: 1.3; }
+.cw-promo__head { font-weight: 700; font-size: 15px; }
+.cw-promo__meta { flex: none; display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+.cw-promo__by { font-weight: 500; }
+.cw-promo__plan { display: none; font-weight: 500; }
+.cw-promo__clock { display: flex; gap: 6px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cw-promo__clock small { font-size: 12px; font-weight: 500; margin-left: 1px; }
+.cw-promo__more { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 36px; }
+.cw-promo__cta { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 16px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; transition: background .15s; }
+.cw-promo__cta:hover { background: #1d4ed8; }
+.cw-promo__x { position: absolute; top: 6px; right: 10px; width: 36px; height: 36px; border-radius: 8px; cursor: pointer; font-size: 20px; line-height: 1; }
+.cw-promo__x:hover { background: rgba(15, 27, 45, .12); }
+.cw-promo__fine { max-width: 1000px; margin: 0 auto; padding: 4px 20px 12px; font-size: 13px; line-height: 1.5; }
+/* The plan limit stays visible at every width; only the date drops out (the countdown covers it). */
+@container (max-width: 1140px) {
+  .cw-promo__in { column-gap: 14px; }
+  .cw-promo__head { font-size: 14px; }
+  .cw-promo__meta { gap: 12px; }
+  .cw-promo__date, .cw-promo__cta span { display: none; }
+}
+@container (max-width: 940px) {
+  .cw-promo__by { display: none; }
+  .cw-promo__plan { display: inline; }
+}
+@container (max-width: 680px) {
+  .cw-promo__in { flex-direction: column; align-items: stretch; padding: 10px 16px; }
+  .cw-promo__head { padding-right: 32px; }
+  .cw-promo__cta { margin-left: auto; min-height: 40px; }
+  .cw-promo__more { min-height: 40px; }
+  .cw-promo__x { top: 4px; right: 4px; }
+  .cw-promo__fine { padding: 0 16px 12px; }
+}
+@container (max-width: 400px) {
+  .cw-promo__cta { padding: 0 14px; }
+}
+@keyframes cwpulse { 50% { background: #1d4ed8; } }
+.cw-promo.is-last .cw-promo__cta { animation: cwpulse 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cw-promo.is-last .cw-promo__cta { animation: none; }
+}
+.cw-promo a:focus-visible, .cw-promo button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Homepage only: the banner scrolls away with the page and the nav sticks once it reaches the top. */
+.home-top > header { position: sticky; }
+.home-top #mobile-menu { position: absolute; top: 100%; left: 0; right: 0; }
 </style>
