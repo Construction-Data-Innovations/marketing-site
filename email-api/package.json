@@ -1,0 +1,7 @@
+{
+  "name": "constructwise-email-api",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js", "test": "node --test" }
+}
