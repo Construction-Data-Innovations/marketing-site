@@ -1,0 +1,96 @@
+---
+// Homepage newsletter signup. Posts to email-api/, which subscribes the contact in HubSpot.
+---
+<section class="sec nl-sec" aria-labelledby="nl-h">
+  <div class="wrap">
+    <div class="nl">
+      <div>
+        <h2 id="nl-h">Stay in the loop.</h2>
+        <p class="nl-sub">What's new at ConstructWise, plus practical tips for bidding. One email a month.</p>
+      </div>
+      <div>
+        <form id="nl-form" novalidate>
+          <label class="nl-sr" for="nl-email">Work email</label>
+          <div class="nl-row">
+            <input id="nl-email" type="email" autocomplete="email" placeholder="you@yourcompany.com" required aria-describedby="nl-msg">
+            <button type="submit" class="btn btn-p">Keep me posted</button>
+          </div>
+          <input class="nl-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </form>
+        <p id="nl-msg" class="nl-msg" role="status"></p>
+        <p class="nl-fine">Sign up to get marketing emails from ConstructWise. <a href="/email-preferences">Unsubscribe</a> at any time. <a href="/privacy-policy">Privacy policy</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const API = import.meta.env.PUBLIC_EMAIL_API_URL || 'https://constructwise-email-api.onrender.com';
+  const form = document.getElementById('nl-form') as HTMLFormElement;
+  const input = document.getElementById('nl-email') as HTMLInputElement;
+  const msg = document.getElementById('nl-msg') as HTMLElement;
+  const button = form.querySelector('button') as HTMLButtonElement;
+
+  function say(text: string, error = false) {
+    msg.textContent = text;
+    msg.classList.toggle('is-error', error);
+    input.setAttribute('aria-invalid', String(error));
+  }
+
+  // Wake the service (it may be asleep) as soon as someone starts typing.
+  input.addEventListener('focus', () => { fetch(`${API}/health`, { mode: 'no-cors' }).catch(() => {}); }, { once: true });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      say('Enter a complete email address.', true);
+      input.focus();
+      return;
+    }
+    // Bots fill the hidden field; show success and send nothing.
+    const bot = (form.elements.namedItem('website') as HTMLInputElement).value !== '';
+    button.disabled = true;
+    say('');
+    try {
+      if (!bot) {
+        const res = await fetch(`${API}/subscribe`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+      }
+      form.hidden = true;
+      say("You're on the list. Watch your inbox for the next issue.");
+    } catch {
+      button.disabled = false;
+      say("We couldn't sign you up just now. Please try again in a minute.", true);
+    }
+  });
+</script>
+
+<style>
+  .nl-sec { padding-top: 0; }
+  .nl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: center; background: #eff6ff; border: 1px solid #dbeafe; border-radius: 20px; padding: clamp(24px, 4vw, 48px); }
+  .nl h2 { font-size: clamp(26px, 3vw, 36px); }
+  .nl-sub { margin-top: 10px !important; }
+  .nl-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .nl input[type="email"] { flex: 1 1 220px; min-width: 0; height: 48px; padding: 0 14px; border: 1px solid #bfdbfe; border-radius: 10px; background: #fff; color: #0f1b2d; font: inherit; font-size: 16px; }
+  .nl input[type="email"]:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+  .nl button { height: 48px; flex: none; }
+  .nl button:disabled { opacity: .6; cursor: default; }
+  .nl-msg { margin-top: 8px !important; font-weight: 600; color: #166534; }
+  .nl-msg:empty { display: none; }
+  .nl-msg.is-error { color: #b91c1c; }
+  .nl-fine { margin-top: 10px !important; font-size: 13px; color: #44526b; }
+  .nl-fine a { text-decoration: underline !important; text-underline-offset: 2px; }
+  .nl form[hidden] { display: none; }
+  .nl-hp { position: absolute; left: -9999px; }
+  .nl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 800px) {
+    .nl { grid-template-columns: minmax(0, 1fr); }
+    .nl button { flex: 1 1 100%; }
+    .nl input[type="email"] { flex-basis: 100%; }
+  }
+</style>

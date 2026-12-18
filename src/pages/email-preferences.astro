@@ -23,8 +23,8 @@ const categories = [
     <main class="prefs">
       <div class="card">
         <div id="form-view">
-          <h1>Choose what messages you'd like to receive</h1>
-          <p class="sub">We'll send you only the content you're interested in.</p>
+          <h1>Choose which emails to stop</h1>
+          <p class="sub">Untick anything you don't want, then save.</p>
 
           <form id="prefs-form" novalidate>
             <div class="field" id="email-field" hidden>
@@ -56,7 +56,7 @@ const categories = [
 
         <div id="done-view" hidden>
           <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
-          <h1 id="done-h">Request received</h1>
+          <h1 id="done-h">Preferences saved</h1>
           <p class="sub" id="done-p"></p>
           <p class="fine"><a href="/">Back to constructwise.ai</a></p>
         </div>
@@ -100,10 +100,9 @@ const categories = [
 </style>
 
 <script>
-  const HS_PORTAL_ID = import.meta.env.PUBLIC_HUBSPOT_PORTAL_ID || '244285324';
-  // HubSpot form used only as a submission endpoint. A workflow turns these answers into real
-  // subscription changes. Fields on that form: email, email_preference_categories, email_unsubscribe_all.
-  const HS_FORM_GUID = import.meta.env.PUBLIC_HUBSPOT_PREFS_FORM_GUID || 'c4266b3f-5263-45b8-80a1-60bf3e08810c';
+  // email-api/ applies these to HubSpot subscription types right away. It only ever turns email off.
+  const API = import.meta.env.PUBLIC_EMAIL_API_URL || 'https://constructwise-email-api.onrender.com';
+  fetch(`${API}/health`, { mode: 'no-cors' }).catch(() => {});
 
   const form = document.getElementById('prefs-form') as HTMLFormElement;
   const emailField = document.getElementById('email-field') as HTMLElement;
@@ -136,24 +135,15 @@ const categories = [
 
     save.disabled = unsubAll.disabled = true;
     try {
-      if (!HS_FORM_GUID) throw new Error('not configured');
-      const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HS_PORTAL_ID}/${HS_FORM_GUID}`, {
+      const res = await fetch(`${API}/preferences`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          submittedAt: Date.now(),
-          fields: [
-            { name: 'email', value: email },
-            { name: 'email_preference_categories', value: unsubscribeAll ? '' : checked.join(';') },
-            { name: 'email_unsubscribe_all', value: unsubscribeAll ? 'true' : 'false' },
-          ],
-          context: { pageUri: location.origin + location.pathname, pageName: document.title },
-        }),
+        body: JSON.stringify({ email, categories: checked, unsubscribeAll }),
       });
       if (!res.ok) throw new Error(String(res.status));
-      (document.getElementById('done-h') as HTMLElement).textContent = 'Request received';
+      (document.getElementById('done-h') as HTMLElement).textContent = 'Preferences saved';
       (document.getElementById('done-p') as HTMLElement).textContent =
-        "We'll update your preferences within a few business days.";
+        unsubscribeAll ? "You're unsubscribed from all marketing email." : "You won't get the emails you unticked.";
       formView.hidden = true;
       doneView.hidden = false;
       window.scrollTo(0, 0);
